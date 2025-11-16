@@ -1,0 +1,182 @@
+2025-11-13 22:22:41 - root - INFO - 日志系统初始化完成
+2025-11-13 22:22:41 - root - INFO - 企业微信自动化消息发送软件启动 (Tkinter版本)
+2025-11-13 22:22:42 - src.gui.main_window_tkinter - INFO - 主界面初始化完成
+2025-11-13 22:41:20 - root - INFO - 应用程序正常退出
+2025-11-13 22:58:32 - root - INFO - 日志系统初始化完成
+2025-11-13 22:58:32 - root - INFO - 企业微信自动化消息发送软件启动 (Tkinter版本)
+2025-11-13 22:58:33 - src.gui.main_window_tkinter - INFO - 主界面初始化完成
+2025-11-13 23:15:14 - root - INFO - 应用程序正常退出
+2025-11-13 23:15:19 - root - INFO - 日志系统初始化完成
+2025-11-13 23:15:19 - root - INFO - 企业微信自动化消息发送软件启动 (Tkinter版本)
+2025-11-13 23:15:19 - src.gui.main_window_tkinter - INFO - 主界面初始化完成
+2025-11-13 23:24:39 - src.modules.excel_reader - INFO - 成功读取Excel文件: D:/phpstudy_pro/WWW/wxchat/examples/customers.xlsx
+2025-11-13 23:24:39 - src.modules.excel_reader - INFO - 数据行数: 5, 列数: 3
+2025-11-13 23:24:39 - src.modules.excel_reader - INFO - 列名: 客户昵称, 消息内容, 备注
+2025-11-13 23:24:39 - src.modules.excel_reader - INFO - 检测到的列: {'customer_name': 0, 'message_content': 1}
+2025-11-13 23:24:39 - src.modules.excel_reader - INFO - 获取到 5 条有效客户数据
+2025-11-13 23:24:46 - src.modules.task_engine - INFO - 添加任务: task_1 - 张三
+2025-11-13 23:24:46 - src.modules.task_engine - INFO - 添加任务: task_2 - 李四
+2025-11-13 23:24:46 - src.modules.task_engine - INFO - 添加任务: task_3 - 王五
+2025-11-13 23:24:46 - src.modules.task_engine - INFO - 添加任务: task_4 - 赵六
+2025-11-13 23:24:46 - src.modules.task_engine - INFO - 添加任务: task_5 - 钱七
+2025-11-13 23:24:46 - src.modules.task_engine - INFO - 工作线程启动
+2025-11-13 23:24:46 - src.modules.task_engine - INFO - 开始执行任务: task_1
+2025-11-13 23:24:46 - src.modules.task_engine - INFO - 监控线程启动
+2025-11-13 23:24:46 - src.modules.task_engine - INFO - 任务执行器已启动
+2025-11-13 23:24:46 - src.modules.task_engine - INFO - 任务成功: task_1 - 模拟发送成功
+2025-11-13 23:24:48 - src.modules.task_engine - INFO - 开始执行任务: task_2
+2025-11-13 23:24:48 - src.modules.task_engine - INFO - 任务成功: task_2 - 模拟发送成功
+2025-11-13 23:24:50 - src.modules.task_engine - INFO - 开始执行任务: task_3
+2025-11-13 23:24:50 - src.modules.task_engine - INFO - 任务成功: task_3 - 模拟发送成功
+2025-11-13 23:24:52 - src.modules.task_engine - INFO - 开始执行任务: task_4
+2025-11-13 23:24:52 - src.modules.task_engine - INFO - 任务成功: task_4 - 模拟发送成功
+2025-11-13 23:24:54 - src.modules.task_engine - INFO - 开始执行任务: task_5
+2025-11-13 23:24:54 - src.modules.task_engine - INFO - 任务成功: task_5 - 模拟发送成功
+2025-11-13 23:24:55 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:24:56 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:24:57 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:24:58 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:24:59 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:25:00 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:25:01 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:25:02 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:25:03 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:25:04 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:25:05 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:25:06 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:25:07 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:25:08 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:25:09 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:25:10 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:25:11 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:25:12 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:25:13 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:25:14 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:25:15 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:25:16 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:25:17 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:25:18 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:25:19 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:25:20 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:25:21 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:25:22 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:25:23 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:25:24 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:25:25 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:25:26 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:25:26 - src.modules.excel_reader - INFO - 成功读取Excel文件: D:/phpstudy_pro/WWW/wxchat/examples/customers.xlsx
+2025-11-13 23:25:26 - src.modules.excel_reader - INFO - 数据行数: 5, 列数: 3
+2025-11-13 23:25:26 - src.modules.excel_reader - INFO - 列名: 客户昵称, 消息内容, 备注
+2025-11-13 23:25:26 - src.modules.excel_reader - INFO - 检测到的列: {'customer_name': 0, 'message_content': 1}
+2025-11-13 23:25:26 - src.modules.excel_reader - INFO - 获取到 5 条有效客户数据
+2025-11-13 23:25:27 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:25:28 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:25:29 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:25:30 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:25:31 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:25:32 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:25:33 - src.modules.task_engine - INFO - 添加任务: task_1 - 毛小莉-118009533
+2025-11-13 23:25:33 - src.modules.task_engine - INFO - 添加任务: task_2 - 李四
+2025-11-13 23:25:33 - src.modules.task_engine - INFO - 添加任务: task_3 - 王五
+2025-11-13 23:25:33 - src.modules.task_engine - INFO - 添加任务: task_4 - 赵六
+2025-11-13 23:25:33 - src.modules.task_engine - INFO - 添加任务: task_5 - 钱七
+2025-11-13 23:25:33 - src.modules.task_engine - WARNING - 任务执行器已在运行中
+2025-11-13 23:25:33 - src.modules.task_engine - INFO - 开始执行任务: task_1
+2025-11-13 23:25:33 - src.modules.task_engine - INFO - 任务成功: task_1 - 模拟发送成功
+2025-11-13 23:25:35 - src.modules.task_engine - INFO - 开始执行任务: task_2
+2025-11-13 23:25:35 - src.modules.task_engine - INFO - 任务成功: task_2 - 模拟发送成功
+2025-11-13 23:25:37 - src.modules.task_engine - INFO - 开始执行任务: task_3
+2025-11-13 23:25:37 - src.modules.task_engine - INFO - 任务成功: task_3 - 模拟发送成功
+2025-11-13 23:25:39 - src.modules.task_engine - INFO - 开始执行任务: task_4
+2025-11-13 23:25:39 - src.modules.task_engine - INFO - 任务成功: task_4 - 模拟发送成功
+2025-11-13 23:25:41 - src.modules.task_engine - INFO - 开始执行任务: task_5
+2025-11-13 23:25:41 - src.modules.task_engine - INFO - 任务成功: task_5 - 模拟发送成功
+2025-11-13 23:25:42 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:25:43 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:25:44 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:25:45 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:25:46 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:25:47 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:25:48 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:25:49 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:25:50 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:25:51 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:25:52 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:25:53 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:25:54 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:25:55 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:25:56 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:25:57 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:25:58 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:25:59 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:26:00 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:26:01 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:26:02 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:26:03 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:26:04 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:26:05 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:26:06 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:26:07 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:26:08 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:26:09 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:26:10 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:26:11 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:26:12 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:26:13 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:26:14 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:26:15 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:26:16 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:26:17 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:26:18 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:26:19 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:26:20 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:26:21 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:26:22 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:26:23 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:26:24 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:26:25 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:26:26 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:26:27 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:26:28 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:26:29 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:26:30 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:26:31 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:26:32 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:26:33 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:26:34 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:26:35 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:26:36 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:26:37 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:26:38 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:26:39 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:26:40 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:26:41 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:26:42 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:26:43 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:26:44 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:26:45 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:26:46 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:26:47 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:26:48 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:26:49 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:26:50 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:26:51 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:26:52 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:26:53 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:26:54 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:26:55 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:26:56 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:26:57 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:26:58 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:26:59 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:27:00 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:27:01 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:27:02 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:27:03 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:27:04 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:27:05 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:27:06 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:27:07 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:27:08 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:27:09 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-13 23:27:10 - src.modules.task_engine - INFO - 所有任务已完成

@@ -1,0 +1,11 @@
+pywinauto==0.6.8
+pandas==2.0.3
+numpy==1.25.2
+openpyxl==3.1.2
+pyautogui==0.9.54
+uiautomation==2.0.15
+pyperclip==1.8.2
+pyinstaller==6.3.0
+pillow==10.0.1
+configparser==6.0.0
+pywin32==306

@@ -1,0 +1,20 @@
+{
+    "name": "WeWorkAutoSender",
+    "version": "1.0.0",
+    "description": "企业微信自动化消息发送桌面软件",
+    "main": "main.py",
+    "author": "Your Name",
+    "license": "MIT",
+    "python_version": ">=3.8",
+    "dependencies": {
+        "pywinauto": "0.6.8",
+        "pandas": "2.0.3",
+        "openpyxl": "3.1.2",
+        "pyautogui": "0.9.54",
+        "uiautomation": "2.0.15",
+        "pyperclip": "1.8.2",
+        "pyinstaller": "6.3.0",
+        "pillow": "10.0.1",
+        "configparser": "6.0.0"
+    }
+}

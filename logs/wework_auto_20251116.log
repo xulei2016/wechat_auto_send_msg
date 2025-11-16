@@ -1,0 +1,91 @@
+2025-11-16 00:58:28 - root - INFO - 日志系统初始化完成
+2025-11-16 00:58:28 - root - INFO - 企业微信自动化消息发送软件启动 (Tkinter版本)
+2025-11-16 00:58:28 - src.gui.main_window_tkinter - INFO - 主界面初始化完成
+2025-11-16 00:58:53 - root - INFO - 应用程序正常退出
+2025-11-16 00:59:49 - root - INFO - 日志系统初始化完成
+2025-11-16 00:59:49 - root - INFO - 企业微信自动化消息发送软件启动 (Tkinter版本)
+2025-11-16 00:59:49 - src.gui.main_window_tkinter - INFO - 主界面初始化完成
+2025-11-16 00:59:54 - root - INFO - 应用程序正常退出
+2025-11-16 01:12:19 - root - INFO - 日志系统初始化完成
+2025-11-16 01:12:19 - root - INFO - 企业微信自动化消息发送软件启动 (Tkinter版本)
+2025-11-16 01:12:20 - src.gui.main_window_tkinter - INFO - 主界面初始化完成
+2025-11-16 01:12:24 - src.modules.excel_reader - INFO - 成功读取Excel文件: examples/customers.xlsx
+2025-11-16 01:12:24 - src.modules.excel_reader - INFO - 数据行数: 5, 列数: 5
+2025-11-16 01:12:24 - src.modules.excel_reader - INFO - 列名: 客户昵称, 消息内容, 发送状态, 发送时间, 备注
+2025-11-16 01:12:24 - src.modules.excel_reader - INFO - 检测到的列: {'customer_name': 0, 'message_content': 1}
+2025-11-16 01:12:24 - src.modules.excel_reader - INFO - 获取到 5 条有效客户数据
+2025-11-16 01:12:26 - src.modules.task_engine - INFO - 添加任务: task_1 - 毛小莉-118009533
+2025-11-16 01:12:26 - src.modules.task_engine - INFO - 添加任务: task_2 - 科技强国
+2025-11-16 01:12:26 - src.modules.task_engine - INFO - 添加任务: task_3 - 毛小莉-118009533
+2025-11-16 01:12:26 - src.modules.task_engine - INFO - 添加任务: task_4 - 科技强国
+2025-11-16 01:12:26 - src.modules.task_engine - INFO - 添加任务: task_5 - 毛小莉-118009533
+2025-11-16 01:12:26 - src.modules.task_engine - INFO - 工作线程启动
+2025-11-16 01:12:26 - src.modules.task_engine - INFO - 开始执行任务: task_1
+2025-11-16 01:12:26 - src.modules.task_engine - INFO - 监控线程启动
+2025-11-16 01:12:26 - src.modules.task_engine - INFO - 任务执行器已启动
+2025-11-16 01:12:26 - src.modules.wework_controller - INFO - 开始向客户 '毛小莉-118009533' 发送消息
+2025-11-16 01:12:26 - src.modules.wework_controller - INFO - 正在连接企业微信客户端...
+2025-11-16 01:12:32 - src.modules.wework_controller - WARNING - pywinauto连接失败: There are 3 elements that match the criteria {'title_re': '.*企业微信.*', 'backend': 'uia', 'visible_only': False}
+2025-11-16 01:12:32 - src.modules.wework_controller - INFO - 通过win32gui成功连接企业微信
+2025-11-16 01:12:32 - src.modules.wework_controller - INFO - 企业微信窗口已激活
+2025-11-16 01:12:32 - src.modules.wework_controller - INFO - 搜索客户: 毛小莉-118009533
+2025-11-16 01:12:33 - src.modules.wework_controller - INFO - 客户搜索完成: 毛小莉-118009533
+2025-11-16 01:12:34 - src.modules.wework_controller - INFO - 成功进入与 '毛小莉-118009533' 的聊天窗口
+2025-11-16 01:12:34 - src.modules.wework_controller - INFO - 准备发送消息: 您好！这是第一条测试消息。...
+2025-11-16 01:12:34 - src.modules.wework_controller - INFO - 使用剪贴板粘贴消息
+2025-11-16 01:12:35 - src.modules.wework_controller - INFO - 消息发送完成
+2025-11-16 01:12:35 - src.modules.wework_controller - INFO - 成功向客户 '毛小莉-118009533' 发送消息
+2025-11-16 01:12:35 - src.modules.task_engine - INFO - 任务成功: task_1 - 发送成功
+2025-11-16 01:12:35 - src.modules.excel_reader - INFO - 回写第 1 行状态: 成功 备注: 成功
+2025-11-16 01:12:35 - src.modules.task_engine - INFO - 开始执行任务: task_2
+2025-11-16 01:12:35 - src.modules.wework_controller - INFO - 开始向客户 '科技强国' 发送消息
+2025-11-16 01:12:35 - src.modules.wework_controller - INFO - 企业微信窗口已激活
+2025-11-16 01:12:35 - src.modules.wework_controller - INFO - 搜索客户: 科技强国
+2025-11-16 01:12:36 - src.modules.wework_controller - INFO - 客户搜索完成: 科技强国
+2025-11-16 01:12:37 - src.modules.wework_controller - INFO - 成功进入与 '科技强国' 的聊天窗口
+2025-11-16 01:12:37 - src.modules.wework_controller - INFO - 准备发送消息: 您好！这是第二条测试消息。...
+2025-11-16 01:12:37 - src.modules.wework_controller - INFO - 使用剪贴板粘贴消息
+2025-11-16 01:12:38 - src.modules.wework_controller - INFO - 消息发送完成
+2025-11-16 01:12:38 - src.modules.wework_controller - INFO - 成功向客户 '科技强国' 发送消息
+2025-11-16 01:12:38 - src.modules.task_engine - INFO - 任务成功: task_2 - 发送成功
+2025-11-16 01:12:38 - src.modules.excel_reader - INFO - 回写第 2 行状态: 成功 备注: 成功
+2025-11-16 01:12:38 - src.modules.task_engine - INFO - 开始执行任务: task_3
+2025-11-16 01:12:38 - src.modules.wework_controller - INFO - 开始向客户 '毛小莉-118009533' 发送消息
+2025-11-16 01:12:38 - src.modules.wework_controller - INFO - 企业微信窗口已激活
+2025-11-16 01:12:38 - src.modules.wework_controller - INFO - 搜索客户: 毛小莉-118009533
+2025-11-16 01:12:39 - src.modules.wework_controller - INFO - 客户搜索完成: 毛小莉-118009533
+2025-11-16 01:12:40 - src.modules.wework_controller - INFO - 成功进入与 '毛小莉-118009533' 的聊天窗口
+2025-11-16 01:12:40 - src.modules.wework_controller - INFO - 准备发送消息: 您好！这是第三条测试消息。...
+2025-11-16 01:12:40 - src.modules.wework_controller - INFO - 使用剪贴板粘贴消息
+2025-11-16 01:12:40 - src.modules.wework_controller - INFO - 消息发送完成
+2025-11-16 01:12:40 - src.modules.wework_controller - INFO - 成功向客户 '毛小莉-118009533' 发送消息
+2025-11-16 01:12:40 - src.modules.task_engine - INFO - 任务成功: task_3 - 发送成功
+2025-11-16 01:12:41 - src.modules.excel_reader - INFO - 回写第 3 行状态: 成功 备注: 成功
+2025-11-16 01:12:41 - src.modules.task_engine - INFO - 开始执行任务: task_4
+2025-11-16 01:12:41 - src.modules.wework_controller - INFO - 开始向客户 '科技强国' 发送消息
+2025-11-16 01:12:41 - src.modules.wework_controller - INFO - 企业微信窗口已激活
+2025-11-16 01:12:41 - src.modules.wework_controller - INFO - 搜索客户: 科技强国
+2025-11-16 01:12:42 - src.modules.wework_controller - INFO - 客户搜索完成: 科技强国
+2025-11-16 01:12:42 - src.modules.wework_controller - INFO - 成功进入与 '科技强国' 的聊天窗口
+2025-11-16 01:12:42 - src.modules.wework_controller - INFO - 准备发送消息: 您好！这是第四条测试消息。...
+2025-11-16 01:12:43 - src.modules.wework_controller - INFO - 使用剪贴板粘贴消息
+2025-11-16 01:12:43 - src.modules.wework_controller - INFO - 消息发送完成
+2025-11-16 01:12:43 - src.modules.wework_controller - INFO - 成功向客户 '科技强国' 发送消息
+2025-11-16 01:12:43 - src.modules.task_engine - INFO - 任务成功: task_4 - 发送成功
+2025-11-16 01:12:43 - src.modules.excel_reader - INFO - 回写第 4 行状态: 成功 备注: 成功
+2025-11-16 01:12:43 - src.modules.task_engine - INFO - 开始执行任务: task_5
+2025-11-16 01:12:43 - src.modules.wework_controller - INFO - 开始向客户 '毛小莉-118009533' 发送消息
+2025-11-16 01:12:43 - src.modules.wework_controller - INFO - 企业微信窗口已激活
+2025-11-16 01:12:43 - src.modules.wework_controller - INFO - 搜索客户: 毛小莉-118009533
+2025-11-16 01:12:45 - src.modules.wework_controller - INFO - 客户搜索完成: 毛小莉-118009533
+2025-11-16 01:12:45 - src.modules.wework_controller - INFO - 成功进入与 '毛小莉-118009533' 的聊天窗口
+2025-11-16 01:12:45 - src.modules.wework_controller - INFO - 准备发送消息: 您好！这是第五条测试消息。...
+2025-11-16 01:12:46 - src.modules.wework_controller - INFO - 使用剪贴板粘贴消息
+2025-11-16 01:12:46 - src.modules.wework_controller - INFO - 消息发送完成
+2025-11-16 01:12:46 - src.modules.wework_controller - INFO - 成功向客户 '毛小莉-118009533' 发送消息
+2025-11-16 01:12:46 - src.modules.task_engine - INFO - 任务成功: task_5 - 发送成功
+2025-11-16 01:12:46 - src.modules.excel_reader - INFO - 回写第 5 行状态: 成功 备注: 成功
+2025-11-16 01:12:47 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-16 01:12:47 - src.modules.task_engine - INFO - 任务执行器正在停止...
+2025-11-16 01:12:47 - src.modules.task_engine - INFO - 工作线程结束
+2025-11-16 01:12:48 - src.modules.task_engine - INFO - 监控线程结束
