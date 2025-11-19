@@ -32,7 +32,7 @@ class Config:
         
         # 发送设置
         self.config['SendSettings'] = {
-            'search_pause': '0.3',      # 搜索等待时间（秒）
+            'search_pause': '0.8',      # 搜索等待时间（秒）默认值
             'send_pause': '0.5',        # 发送等待时间（秒）
             'messages_per_minute': '30', # 每分钟发送消息数
             'retry_count': '3',         # 失败重试次数
@@ -64,6 +64,15 @@ class Config:
         self.config['Intervals'] = {
             'wework_op_interval': '0.1',
             'typing_interval': '0.02'
+        }
+        
+        # 数据库配置
+        self.config['Database'] = {
+            'host': 'localhost',
+            'port': '3306',
+            'user': 'root',
+            'password': 'root',
+            'database': 'world'
         }
         
         # 失败处理

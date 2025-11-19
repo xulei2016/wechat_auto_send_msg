@@ -2,7 +2,7 @@
 
 版本: v1.2.4
 日期: 2025-11-14
-作者：[@LayHsu](https://github.com/LayHsu)
+作者：[@LayHsu](https://github.com/xulei2016/wechat_auto_send_msg)
 
 变更概要:
 ● 全新 GUI 软件界面，操作界面清晰易懂，简单易用

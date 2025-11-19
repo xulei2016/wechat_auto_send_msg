@@ -25,7 +25,7 @@ class WeWorkController:
         self.window_title = self.config.get('window_title', '企业微信')
         self.search_hotkey = self.config.get('search_hotkey', 'ctrl+f')
         self.backup_search_hotkey = self.config.get('backup_search_hotkey', 'ctrl+k')
-        self.search_pause = self.config.get('search_pause', 0.3)
+        self.search_pause = self.config.get('search_pause', 0.8)
         self.send_pause = self.config.get('send_pause', 0.5)
         
         # PyAutoGUI设置

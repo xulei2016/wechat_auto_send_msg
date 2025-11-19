@@ -331,9 +331,9 @@ Unicode true
 ; WeWorkAutoSender 安装脚本
 
 !define PRODUCT_NAME "企业微信消息发送器"
-!define PRODUCT_VERSION "1.0.0"
-!define PRODUCT_PUBLISHER "Your Company"
-!define PRODUCT_WEB_SITE "https://yourcompany.com"
+!define PRODUCT_VERSION "1.1.59"
+!define PRODUCT_PUBLISHER "LayHsu"
+!define PRODUCT_WEB_SITE "https://github.com/xulei2016/wechat_auto_send_msg"
 !define PRODUCT_DIR_REGKEY "Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\WeWorkAutoSender.exe"
 !define PRODUCT_UNINST_KEY "Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\${PRODUCT_NAME}"
 !define PRODUCT_UNINST_ROOT_KEY "HKLM"

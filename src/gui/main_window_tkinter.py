@@ -135,7 +135,7 @@ class MainWindow:
         
         # 创建主窗口
         self.root = tk.Tk()
-        self.root.title("企业微信消息发送器 v1.0.0")
+        self.root.title("企业微信消息发送器 v1.2.4")
         self.root.geometry("1000x700")
         
         # 创建界面
@@ -264,6 +264,11 @@ class MainWindow:
         self.notebook.add(self.settings_frame, text="设置")
         self.create_settings_tab()
 
+        # 获取用户名单页面（设置页之后）
+        self.user_list_frame = ttk.Frame(self.notebook, padding="10")
+        self.notebook.add(self.user_list_frame, text="获取用户名单")
+        self.create_user_list_tab()
+
         # 软件说明标签页
         self.docs_frame = ttk.Frame(self.notebook, padding="10")
         self.notebook.add(self.docs_frame, text="软件说明")
@@ -294,7 +299,7 @@ class MainWindow:
         # 搜索等待时间
         ttk.Label(send_frame, text="搜索等待时间 (秒):").grid(row=2, column=0, sticky=tk.W, pady=2)
         self.search_wait_spinbox = ttk.Spinbox(send_frame, from_=0.1, to=5.0, increment=0.1, width=10)
-        self.search_wait_spinbox.set(0.3)
+        self.search_wait_spinbox.set(0.8)
         self.search_wait_spinbox.grid(row=2, column=1, sticky=tk.W, padx=5, pady=2)
         
         # 发送等待时间
@@ -944,10 +949,19 @@ class MainWindow:
                     'start_hotkey': self.start_hotkey_entry.get() if hasattr(self, 'start_hotkey_entry') else 'Ctrl+Shift+S',
                     'pause_hotkey': self.pause_hotkey_entry.get() if hasattr(self, 'pause_hotkey_entry') else 'Ctrl+Shift+P'
                 }
+                ,
+                'Database': {
+                    'host': self.db_host_entry.get().strip() if hasattr(self, 'db_host_entry') else 'localhost',
+                    'port': self.db_port_entry.get().strip() if hasattr(self, 'db_port_entry') else '3306',
+                    'user': self.db_user_entry.get().strip() if hasattr(self, 'db_user_entry') else 'root',
+                    'password': self.db_pass_entry.get().strip() if hasattr(self, 'db_pass_entry') else 'root',
+                    'database': self.db_name_entry.get().strip() if hasattr(self, 'db_name_entry') else 'world'
+                }
             }
             
             self.config.update_settings(settings)
             try:
+                self._post_validation = True
                 self.init_hotkeys()
             except Exception as e:
                 self.log_message(f"快捷键重新注册失败: {str(e)}", "warning")
@@ -964,7 +978,7 @@ class MainWindow:
             # 发送设置
             self.retry_spinbox.set(str(self.config.getint('SendSettings', 'retry_count', 3)))
             self.retry_delay_spinbox.set(str(self.config.getfloat('SendSettings', 'retry_delay', 2.0)))
-            self.search_wait_spinbox.set(str(self.config.getfloat('SendSettings', 'search_pause', 0.3)))
+            self.search_wait_spinbox.set(str(self.config.getfloat('SendSettings', 'search_pause', 0.8)))
             self.send_wait_spinbox.set(str(self.config.getfloat('SendSettings', 'send_pause', 0.5)))
             self.op_interval_spinbox.set(str(self.config.getfloat('Intervals', 'wework_op_interval', 0.1)))
             self.typing_interval_spinbox.set(str(self.config.getfloat('Intervals', 'typing_interval', 0.02)))
@@ -1012,6 +1026,12 @@ class MainWindow:
             if excel_file and os.path.exists(excel_file):
                 self.file_path_var.set(excel_file)
                 self.current_file_path = excel_file
+            # 数据库配置到页面
+            try:
+                if hasattr(self, 'user_list_frame'):
+                    self._init_db_fields()
+            except Exception:
+                pass
             
             self.log_message("配置加载完成")
             
@@ -1030,26 +1050,50 @@ class MainWindow:
             main_hotkey = self.config.get('Hotkeys', 'main_hotkey', 'Ctrl+Shift+M')
             if not hasattr(self, 'hotkeys'):
                 self.hotkeys = HotkeyManager()
+            # 包装全局快捷键回调以支持验证模式
             def cb_start():
                 try:
+                    if getattr(self, '_validation_active', False):
+                        self.root.after(0, lambda: self._on_hotkey_event('开始发送'))
+                        return
                     self.root.after(0, self._hotkey_start)
                 except Exception:
                     pass
             def cb_pause():
                 try:
+                    if getattr(self, '_validation_active', False):
+                        self.root.after(0, lambda: self._on_hotkey_event('暂停/继续'))
+                        return
                     self.root.after(0, self._hotkey_pause)
                 except Exception:
                     pass
             def cb_main():
                 try:
+                    if getattr(self, '_validation_active', False):
+                        self.root.after(0, lambda: self._on_hotkey_event('主面板'))
+                        return
                     self.root.after(0, self._hotkey_main)
                 except Exception:
                     pass
             ok = self.hotkeys.start(start_hotkey, pause_hotkey, cb_start, cb_pause, main_hotkey, cb_main)
             if ok:
                 self.log_message("全局快捷键已启用")
+                # 保存设置后进入验证模式
+                if getattr(self, '_post_validation', False):
+                    self.enter_hotkey_validation()
             else:
-                self.log_message("全局快捷键注册失败", "warning")
+                detail = {}
+                try:
+                    detail = self.hotkeys.get_last_error_detail()
+                except Exception:
+                    pass
+                msg = detail.get('message') or "全局快捷键注册失败"
+                self.log_message(msg, "warning")
+                try:
+                    # 冲突或失败时弹窗提示具体信息
+                    messagebox.showwarning("快捷键冲突", msg)
+                except Exception:
+                    pass
         except Exception as e:
             self.log_message(f"快捷键初始化异常: {str(e)}", "error")
 
@@ -1120,6 +1164,361 @@ class MainWindow:
         self.pause_hotkey_entry.grid(row=2, column=1, sticky=tk.W, padx=5, pady=2)
 
         ttk.Button(self.settings_frame, text="保存设置", command=self.save_config, style="Accent.TButton").pack(pady=10)
+        ttk.Button(self.settings_frame, text="验证快捷键", command=self.enter_hotkey_validation).pack(pady=0)
+
+    def create_user_list_tab(self):
+        # 连接与查询区域
+        top = ttk.LabelFrame(self.user_list_frame, text="查询条件", padding="10")
+        top.pack(fill=tk.X, pady=(0, 10))
+        # 数据库配置
+        ttk.Label(top, text="数据库IP:").grid(row=0, column=0, sticky=tk.W, pady=2)
+        self.db_host_entry = ttk.Entry(top, width=18)
+        self.db_host_entry.grid(row=0, column=1, sticky=tk.W, padx=5)
+        ttk.Label(top, text="端口:").grid(row=0, column=2, sticky=tk.W, pady=2)
+        self.db_port_entry = ttk.Entry(top, width=8)
+        self.db_port_entry.grid(row=0, column=3, sticky=tk.W, padx=5)
+        ttk.Label(top, text="账户:").grid(row=0, column=4, sticky=tk.W, pady=2)
+        self.db_user_entry = ttk.Entry(top, width=12)
+        self.db_user_entry.grid(row=0, column=5, sticky=tk.W, padx=5)
+        ttk.Label(top, text="密码:").grid(row=0, column=6, sticky=tk.W, pady=2)
+        self.db_pass_entry = ttk.Entry(top, width=12, show="*")
+        self.db_pass_entry.grid(row=0, column=7, sticky=tk.W, padx=5)
+        ttk.Label(top, text="数据库:").grid(row=0, column=8, sticky=tk.W, pady=2)
+        self.db_name_entry = ttk.Entry(top, width=12)
+        self.db_name_entry.grid(row=0, column=9, sticky=tk.W, padx=5)
+        ttk.Button(top, text="测试连接", command=self._test_db).grid(row=0, column=10, sticky=tk.W, padx=5)
+
+        # 条件行1：营业部、员工
+        ttk.Label(top, text="营业部名称:").grid(row=1, column=0, sticky=tk.W, pady=2)
+        self.dept_name_entry = ttk.Entry(top, width=18)
+        self.dept_name_entry.grid(row=1, column=1, sticky=tk.W, padx=5)
+        ttk.Label(top, text="员工姓名:").grid(row=1, column=2, sticky=tk.W, pady=2)
+        self.emp_name_entry = ttk.Entry(top, width=18)
+        self.emp_name_entry.grid(row=1, column=3, sticky=tk.W, padx=5)
+
+        # 条件行2：性别、资金账号绑定
+        ttk.Label(top, text="性别:").grid(row=2, column=0, sticky=tk.W, pady=2)
+        self.gender_var = tk.StringVar(value="all")
+        ttk.Radiobutton(top, text="全部", variable=self.gender_var, value="all").grid(row=2, column=1, sticky=tk.W)
+        ttk.Radiobutton(top, text="男", variable=self.gender_var, value="1").grid(row=2, column=2, sticky=tk.W)
+        ttk.Radiobutton(top, text="女", variable=self.gender_var, value="2").grid(row=2, column=3, sticky=tk.W)
+        ttk.Radiobutton(top, text="未知", variable=self.gender_var, value="0").grid(row=2, column=4, sticky=tk.W)
+
+        ttk.Label(top, text="资金账号绑定:").grid(row=2, column=5, sticky=tk.W, pady=2)
+        self.fa_var = tk.StringVar(value="all")
+        ttk.Radiobutton(top, text="全部", variable=self.fa_var, value="all").grid(row=2, column=6, sticky=tk.W)
+        ttk.Radiobutton(top, text="已绑定", variable=self.fa_var, value="bound").grid(row=2, column=7, sticky=tk.W)
+        ttk.Radiobutton(top, text="未绑定", variable=self.fa_var, value="unbound").grid(row=2, column=8, sticky=tk.W)
+
+        # 条件行3：客户标签（分组多选）
+        tags_frame = ttk.LabelFrame(self.user_list_frame, text="客户标签（多选）", padding="10")
+        tags_frame.pack(fill=tk.X, pady=(0, 10))
+        self.tags_tree = ttk.Treeview(tags_frame, columns=("标签"), show="tree", height=8)
+        self.tags_tree.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
+        tags_scroll = ttk.Scrollbar(tags_frame, orient=tk.VERTICAL, command=self.tags_tree.yview)
+        self.tags_tree.configure(yscrollcommand=tags_scroll.set)
+        tags_scroll.pack(side=tk.RIGHT, fill=tk.Y)
+
+        # 操作按钮
+        btn_bar = ttk.Frame(self.user_list_frame)
+        btn_bar.pack(fill=tk.X, pady=(0, 10))
+        ttk.Button(btn_bar, text="重置", command=self._reset_user_filters).pack(side=tk.LEFT)
+        ttk.Button(btn_bar, text="查询", command=self._query_user_list).pack(side=tk.LEFT, padx=5)
+
+        # 结果区域
+        result_frame = ttk.LabelFrame(self.user_list_frame, text="查询结果", padding="10")
+        result_frame.pack(fill=tk.BOTH, expand=True)
+
+        top_bar = ttk.Frame(result_frame)
+        top_bar.pack(fill=tk.X)
+        self.total_label_var = tk.StringVar(value="总数: 0")
+        ttk.Label(top_bar, textvariable=self.total_label_var).pack(side=tk.LEFT)
+
+        ttk.Label(top_bar, text="每页:").pack(side=tk.LEFT, padx=(10, 2))
+        self.page_size_var = tk.IntVar(value=20)
+        page_size = ttk.Spinbox(top_bar, from_=10, to=200, increment=10, textvariable=self.page_size_var, width=6)
+        page_size.pack(side=tk.LEFT)
+        ttk.Button(top_bar, text="上一页", command=lambda: self._turn_page(-1)).pack(side=tk.LEFT, padx=5)
+        ttk.Button(top_bar, text="下一页", command=lambda: self._turn_page(1)).pack(side=tk.LEFT)
+        self.page_info_var = tk.StringVar(value="第 1 页")
+        ttk.Label(top_bar, textvariable=self.page_info_var).pack(side=tk.LEFT, padx=10)
+
+        ttk.Label(top_bar, text="排序:").pack(side=tk.LEFT, padx=(20, 2))
+        self.sort_col_var = tk.StringVar(value="update_at")
+        self.sort_dir_var = tk.StringVar(value="DESC")
+        self.sort_col_combo = ttk.Combobox(top_bar, values=["name","gender","fund_account","corp_name","corp_full_name","position","unionid","update_at","employee_name","dept_name"], width=16, state="readonly", textvariable=self.sort_col_var)
+        self.sort_col_combo.pack(side=tk.LEFT)
+        self.sort_dir_combo = ttk.Combobox(top_bar, values=["ASC","DESC"], width=6, state="readonly", textvariable=self.sort_dir_var)
+        self.sort_dir_combo.pack(side=tk.LEFT, padx=5)
+        ttk.Button(top_bar, text="列筛选", command=self._column_filter_dialog).pack(side=tk.RIGHT)
+
+        cols = ("external_userid","name","gender","fund_account","corp_name","corp_full_name","position","unionid","update_at","employee_name","dept_name")
+        self.user_tree = ttk.Treeview(result_frame, columns=cols, show="headings", height=14)
+        for c in cols:
+            self.user_tree.heading(c, text=c)
+            self.user_tree.column(c, width=120)
+        self.user_tree.pack(fill=tk.BOTH, expand=True)
+
+        self._init_db_fields()
+        self._load_tags()
+
+    def _init_db_fields(self):
+        try:
+            self.db_host_entry.delete(0, tk.END)
+            self.db_host_entry.insert(0, self.config.get('Database','host','localhost'))
+            self.db_port_entry.delete(0, tk.END)
+            self.db_port_entry.insert(0, self.config.get('Database','port','3306'))
+            self.db_user_entry.delete(0, tk.END)
+            self.db_user_entry.insert(0, self.config.get('Database','user','root'))
+            self.db_pass_entry.delete(0, tk.END)
+            self.db_pass_entry.insert(0, self.config.get('Database','password','root'))
+            self.db_name_entry.delete(0, tk.END)
+            self.db_name_entry.insert(0, self.config.get('Database','database','world'))
+        except Exception:
+            pass
+
+    def _test_db(self):
+        try:
+            conn = self._db_connect()
+            if conn:
+                conn.close()
+                messagebox.showinfo("成功","数据库连接成功")
+            else:
+                messagebox.showerror("失败","数据库连接失败，请检查依赖或参数")
+        except Exception as e:
+            messagebox.showerror("失败", str(e))
+
+    def _db_connect(self):
+        try:
+            import pymysql
+        except Exception:
+            try:
+                import mysql.connector as pymysql
+            except Exception:
+                return None
+        host = self.db_host_entry.get().strip() or 'localhost'
+        port = int(self.db_port_entry.get().strip() or '3306')
+        user = self.db_user_entry.get().strip() or 'root'
+        password = self.db_pass_entry.get().strip() or 'root'
+        database = self.db_name_entry.get().strip() or 'world'
+        try:
+            if hasattr(pymysql, 'connect'):
+                conn = pymysql.connect(host=host, port=port, user=user, password=password, database=database)
+            else:
+                conn = pymysql.MySQLConnection(host=host, port=port, user=user, password=password, database=database)
+            try:
+                cur = conn.cursor()
+                cur.execute("SET NAMES utf8mb4")
+                cur.execute("SET SESSION sql_mode = REPLACE(@@SESSION.sql_mode,'ONLY_FULL_GROUP_BY','')")
+                try:
+                    cur.execute("SET collation_connection = 'utf8mb4_0900_ai_ci'")
+                except Exception:
+                    pass
+                cur.close()
+            except Exception:
+                pass
+            return conn
+        except Exception:
+            return None
+
+    def _load_tags(self):
+        try:
+            conn = self._db_connect()
+            if not conn:
+                return
+            cur = conn.cursor()
+            cur.execute("SELECT group_name, tag_name FROM dwd_m_wework_customer_tag GROUP BY group_name, tag_name ORDER BY group_name, tag_name")
+            rows = cur.fetchall()
+            conn.close()
+            groups = {}
+            for g,t in rows:
+                if g not in groups:
+                    groups[g] = []
+                groups[g].append(t)
+            for g, tags in groups.items():
+                gid = self.tags_tree.insert('', tk.END, text=g)
+                for t in tags:
+                    self.tags_tree.insert(gid, tk.END, text=t)
+        except Exception:
+            pass
+
+    def _reset_user_filters(self):
+        try:
+            self.dept_name_entry.delete(0, tk.END)
+            self.emp_name_entry.delete(0, tk.END)
+            self.gender_var.set('all')
+            self.fa_var.set('all')
+        except Exception:
+            pass
+
+    def _get_selected_tags(self):
+        try:
+            sels = self.tags_tree.selection()
+            tags = []
+            for iid in sels:
+                if self.tags_tree.parent(iid):
+                    tags.append(self.tags_tree.item(iid,'text'))
+            return tags
+        except Exception:
+            return []
+
+    def _column_filter_dialog(self):
+        try:
+            cols = self.user_tree['columns']
+            win = tk.Toplevel(self.root)
+            win.title("列筛选")
+            vars = {}
+            def apply():
+                for c in cols:
+                    v = vars[c].get()
+                    self.user_tree.column(c, width=(120 if v else 0))
+                win.destroy()
+            i=0
+            for c in cols:
+                v=tk.BooleanVar(value=True)
+                vars[c]=v
+                ttk.Checkbutton(win, text=c, variable=v).grid(row=i//3, column=i%3, sticky=tk.W, padx=5, pady=5)
+                i+=1
+            ttk.Button(win, text="应用", command=apply).grid(row=i//3+1, column=0, padx=5, pady=10)
+        except Exception:
+            pass
+
+    def _turn_page(self, delta):
+        try:
+            p = getattr(self, '_page_index', 1)
+            p = max(1, p + delta)
+            self._page_index = p
+            self._query_user_list()
+        except Exception:
+            pass
+
+    def _query_user_list(self):
+        try:
+            conn = self._db_connect()
+            if not conn:
+                messagebox.showerror("失败","数据库连接失败，请检查依赖或参数")
+                return
+            cur = conn.cursor()
+            dept = self.dept_name_entry.get().strip()
+            emp = self.emp_name_entry.get().strip()
+            gender = self.gender_var.get()
+            fa = self.fa_var.get()
+            tags = self._get_selected_tags()
+            where = ["1=1"]
+            params = []
+            if dept:
+                where.append("d.name LIKE %s")
+                params.append(f"%{dept}%")
+            if emp:
+                where.append("y.name LIKE %s")
+                params.append(f"%{emp}%")
+            if gender and gender != 'all':
+                where.append("c.gender=%s")
+                params.append(int(gender))
+            if fa == 'bound':
+                where.append("c.fund_account IS NOT NULL AND c.fund_account<>''")
+            elif fa == 'unbound':
+                where.append("(c.fund_account IS NULL OR c.fund_account='')")
+            if tags:
+                where.append(
+                    "c.external_userid IN ("
+                    "SELECT t.external_userid COLLATE utf8mb4_0900_ai_ci "
+                    "FROM dwd_m_wework_customer_tag t "
+                    "WHERE t.tag_name IN (" + ",".join(["%s"]*len(tags)) + ")"
+                    ")"
+                )
+                params.extend(tags)
+            where_sql = " AND ".join(where)
+            sort_col = self.sort_col_var.get() or 'update_at'
+            sort_dir = self.sort_dir_var.get() or 'DESC'
+            page_size = int(self.page_size_var.get() or 20)
+            page = getattr(self, '_page_index', 1)
+            offset = (page-1)*page_size
+            count_sql = (
+                "SELECT COUNT(DISTINCT c.external_userid) "
+                "FROM dwd_m_wework_customerinfo c "
+                "LEFT JOIN dwd_m_wework_yginfo y ON y.userid=c.userid "
+                "LEFT JOIN dwd_m_wework_deptinfo d ON d.id=y.main_department "
+                f"WHERE {where_sql}"
+            )
+            cur.execute(count_sql, params)
+            total = cur.fetchone()[0]
+            self.total_label_var.set(f"总数: {total}")
+            self.page_info_var.set(f"第 {page} 页")
+            sql = (
+                "SELECT c.external_userid,c.name,c.gender,c.fund_account,c.corp_name,c.corp_full_name,c.position,c.unionid,c.update_at,"
+                "y.name AS employee_name,d.name AS dept_name "
+                "FROM dwd_m_wework_customerinfo c "
+                "LEFT JOIN dwd_m_wework_yginfo y ON y.userid=c.userid "
+                "LEFT JOIN dwd_m_wework_deptinfo d ON d.id=y.main_department "
+                f"WHERE {where_sql} "
+                f"ORDER BY {sort_col} {sort_dir} "
+                "LIMIT %s OFFSET %s"
+            )
+            cur.execute(sql, params + [page_size, offset])
+            rows = cur.fetchall()
+            conn.close()
+            for item in self.user_tree.get_children():
+                self.user_tree.delete(item)
+            for r in rows:
+                self.user_tree.insert('', tk.END, values=r)
+        except Exception as e:
+            messagebox.showerror("失败", str(e))
+
+    def enter_hotkey_validation(self):
+        """进入快捷键监听验证模式"""
+        try:
+            self._validation_active = True
+            self._validation_confirmed = False
+            self._show_validation_window()
+        except Exception:
+            pass
+
+    def _show_validation_window(self):
+        """显示验证提示窗并等待按键"""
+        try:
+            if hasattr(self, 'validation_win') and self.validation_win and tk.Toplevel.winfo_exists(self.validation_win):
+                return
+            self.validation_win = tk.Toplevel(self.root)
+            self.validation_win.title("快捷键验证")
+            ttk.Label(self.validation_win, text="请按下刚设置的任意快捷键进行验证").pack(padx=10, pady=(10, 5))
+            self.validation_status_var = tk.StringVar(value="等待按键...")
+            ttk.Label(self.validation_win, textvariable=self.validation_status_var, foreground="orange").pack(padx=10, pady=(0, 10))
+            self.validation_confirm_btn = ttk.Button(self.validation_win, text="确认", command=self._confirm_validation, state=tk.DISABLED)
+            self.validation_confirm_btn.pack(padx=10, pady=(0, 10))
+            try:
+                self.validation_win.attributes('-topmost', True)
+                self.validation_win.attributes('-topmost', False)
+            except Exception:
+                pass
+        except Exception:
+            pass
+
+    def _on_hotkey_event(self, name: str):
+        """收到热键事件后更新提示"""
+        try:
+            if getattr(self, '_validation_active', False) and not getattr(self, '_validation_confirmed', False):
+                self.validation_status_var.set("快捷键监听成功")
+                try:
+                    self.validation_confirm_btn.configure(state=tk.NORMAL)
+                except Exception:
+                    pass
+        except Exception:
+            pass
+
+    def _confirm_validation(self):
+        """确认验证成功后关闭提示窗"""
+        try:
+            self._validation_confirmed = True
+            self._validation_active = False
+            try:
+                if hasattr(self, 'validation_win'):
+                    self.validation_win.destroy()
+            except Exception:
+                pass
+            self.log_message("快捷键监听成功，设置完成")
+        except Exception:
+            pass
 
     def download_template(self):
         try:

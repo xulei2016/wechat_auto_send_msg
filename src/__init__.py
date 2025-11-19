@@ -9,9 +9,9 @@ from .utils.logger import setup_logger, get_logger, TaskLogger
 from .utils.error_codes import ErrorCode, ErrorMessageManager, handle_error
 from .utils.exceptions import WeWorkAutoException
 
-__version__ = "1.0.0"
-__author__ = "Your Name"
-__email__ = "your.email@example.com"
+__version__ = "1.1.59"
+__author__ = "LayHsu"
+__email__ = "fatlay@foxmail.com"
 
 # 模块导出
 __all__ = [

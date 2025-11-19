@@ -146,7 +146,7 @@ class MainWindow(QMainWindow):
     
     def init_ui(self):
         """初始化界面"""
-        self.setWindowTitle("企业微信消息发送器 v1.0.0")
+        self.setWindowTitle("企业微信消息发送器 v1.2.4")
         self.setGeometry(100, 100, 1200, 800)
         
         # 创建中央部件
@@ -305,7 +305,7 @@ class MainWindow(QMainWindow):
         search_wait_layout.addWidget(QLabel("搜索等待时间 (秒):"))
         self.search_wait_spinbox = QDoubleSpinBox()
         self.search_wait_spinbox.setRange(0.1, 5.0)
-        self.search_wait_spinbox.setValue(0.3)
+        self.search_wait_spinbox.setValue(0.8)
         search_wait_layout.addWidget(self.search_wait_spinbox)
         search_wait_layout.addStretch()
         send_layout.addLayout(search_wait_layout)
@@ -775,7 +775,7 @@ class MainWindow(QMainWindow):
             self.speed_spinbox.setValue(self.config.getint('SendSettings', 'messages_per_minute', 30))
             self.retry_spinbox.setValue(self.config.getint('SendSettings', 'retry_count', 3))
             self.retry_delay_spinbox.setValue(self.config.getfloat('SendSettings', 'retry_delay', 2.0))
-            self.search_wait_spinbox.setValue(self.config.getfloat('SendSettings', 'search_pause', 0.3))
+            self.search_wait_spinbox.setValue(self.config.getfloat('SendSettings', 'search_pause', 0.8))
             self.send_wait_spinbox.setValue(self.config.getfloat('SendSettings', 'send_pause', 0.5))
             
             # 失败处理
