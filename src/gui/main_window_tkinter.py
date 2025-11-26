@@ -264,10 +264,10 @@ class MainWindow:
         self.notebook.add(self.settings_frame, text="设置")
         self.create_settings_tab()
 
-        # 获取用户名单页面（设置页之后）
-        self.user_list_frame = ttk.Frame(self.notebook, padding="10")
-        self.notebook.add(self.user_list_frame, text="获取用户名单")
-        self.create_user_list_tab()
+        # 准备话术页面（设置页之后）
+        self.pre_speech_frame = ttk.Frame(self.notebook, padding="10")
+        self.notebook.add(self.pre_speech_frame, text="准备话术")
+        self.create_pre_speech_tab()
 
         # 软件说明标签页
         self.docs_frame = ttk.Frame(self.notebook, padding="10")
@@ -563,10 +563,16 @@ class MainWindow:
             if not WeWorkWindowDetector.is_wework_running():
                 messagebox.showwarning("警告", "企业微信未运行，请先启动企业微信")
                 return
-            
-            # 获取配置
+            # 获取配置并显示预发送提示层
             config = self.get_current_config()
+            self._pre_send_prompt(lambda: self._start_sending_inner(config))
             
+        except Exception as e:
+            messagebox.showerror("错误", f"启动发送失败: {str(e)}")
+            self.log_message(f"启动发送失败: {str(e)}", "error")
+
+    def _start_sending_inner(self, config: dict):
+        try:
             # 初始化WeWorkController
             self.wework_controller = WeWorkController(config)
             
@@ -574,7 +580,6 @@ class MainWindow:
             def run_task():
                 self.task_worker = TaskWorker(self.task_executor, self.wework_controller, self.excel_reader)
                 stats = self.task_worker.start_execution(self.customer_data, config)
-                # 更新UI
                 self.root.after(0, self.on_execution_finished, stats)
             
             # 启动工作线程
@@ -582,17 +587,119 @@ class MainWindow:
             self.task_thread = threading.Thread(target=run_task, daemon=True)
             self.task_thread.start()
             
-            # 更新UI状态
+            # 更新UI状态并创建悬浮统计面板
             self.start_btn.config(state=tk.DISABLED)
             self.pause_btn.config(state=tk.NORMAL)
             self.stop_btn.config(state=tk.NORMAL)
-            
             self.log_message("开始发送消息...")
             self.current_status_var.set("状态: 发送中")
-            
+            try:
+                self.root.withdraw()
+            except Exception:
+                pass
+            self._show_float_panel()
         except Exception as e:
             messagebox.showerror("错误", f"启动发送失败: {str(e)}")
             self.log_message(f"启动发送失败: {str(e)}", "error")
+
+    def _pre_send_prompt(self, callback):
+        try:
+            win = tk.Toplevel(self.root)
+            self.overlay_win = win
+            win.attributes('-topmost', True)
+            try:
+                win.attributes('-fullscreen', True)
+            except Exception:
+                sw = self.root.winfo_screenwidth(); sh = self.root.winfo_screenheight()
+                win.geometry(f"{sw}x{sh}+0+0")
+            win.configure(bg='black')
+            try:
+                win.attributes('-alpha', 0.5)
+            except Exception:
+                pass
+            container = ttk.Frame(win)
+            container.place(relx=0.5, rely=0.5, anchor=tk.CENTER)
+            msg1 = ttk.Label(container, text="准备发送，请勿移动鼠标", font=("Segoe UI", 72), foreground='white', background='black')
+            msg1.pack()
+            countdown = ttk.Label(container, text="", font=("Segoe UI", 96), foreground='white', background='black')
+            
+            import time
+            start = time.perf_counter()
+            def stage1():
+                countdown.pack_forget()
+                self.root.after(1500, start_countdown)
+            def start_countdown():
+                countdown.pack()
+                countdown.config(text="3")
+                target2 = start + 1.5 + 1.0
+                delay2 = max(0, int((target2 - time.perf_counter())*1000))
+                self.root.after(delay2, lambda: countdown.config(text="2") or schedule_next())
+            def schedule_next():
+                target3 = start + 1.5 + 2.0
+                delay3 = max(0, int((target3 - time.perf_counter())*1000))
+                self.root.after(delay3, lambda: countdown.config(text="1") or finish())
+            def finish():
+                target_end = start + 1.5 + 3.0
+                delay_end = max(0, int((target_end - time.perf_counter())*1000))
+                self.root.after(delay_end, lambda: (win.destroy(), callback()))
+            stage1()
+        except Exception:
+            try:
+                callback()
+            except Exception:
+                pass
+
+    def _show_float_panel(self):
+        try:
+            sw = self.root.winfo_screenwidth(); sh = self.root.winfo_screenheight()
+            w = max(280, min(int(sw*0.15), 420)); h = int(160 * 0.7)
+            self.float_win = tk.Toplevel(self.root)
+            fw = self.float_win
+            fw.title("发送统计")
+            try:
+                fw.attributes('-topmost', True)
+                fw.attributes('-toolwindow', True)
+                fw.attributes('-alpha', 0.7)
+                fw.overrideredirect(True)
+            except Exception:
+                pass
+            # 定位到企业微信窗口右下角，如失败则贴屏幕右下角
+            x = sw - w - 10; y = sh - h - 10
+            try:
+                wins = WeWorkWindowDetector.find_wework_windows()
+                if wins:
+                    rect = wins[0]['rect']
+                    x = rect[2] - w - 10
+                    y = rect[3] - h - 10
+            except Exception:
+                pass
+            fw.geometry(f"{w}x{h}+{x}+{y}")
+            frame = ttk.Frame(fw)
+            frame.pack(fill=tk.BOTH, expand=True, padx=8, pady=8)
+            self.float_progress_var = tk.StringVar(value="进度: 0/0")
+            ttk.Label(frame, textvariable=self.float_progress_var).pack(anchor=tk.W)
+            ttk.Separator(frame, orient=tk.HORIZONTAL).pack(fill=tk.X, pady=6)
+            cfg = self.config
+            pause = cfg.get('Hotkeys','pause_hotkey','Ctrl+Shift+P')
+            start = cfg.get('Hotkeys','start_hotkey','Ctrl+Shift+S')
+            main = cfg.get('Hotkeys','main_hotkey','Ctrl+Shift+M')
+            ttk.Label(frame, text=f"暂停/继续: {pause}").pack(anchor=tk.W)
+            ttk.Label(frame, text=f"开始: {start}").pack(anchor=tk.W)
+            ttk.Label(frame, text=f"主面板: {main}").pack(anchor=tk.W)
+            try:
+                fw.lift()
+            except Exception:
+                pass
+        except Exception:
+            pass
+
+    def _hide_float_panel(self):
+        try:
+            if hasattr(self, 'float_win') and self.float_win:
+                self.float_win.destroy()
+                self.float_win = None
+        except Exception:
+            pass
     
     def pause_sending(self):
         """暂停发送"""
@@ -628,6 +735,11 @@ class MainWindow:
             self.pause_btn.config(state=tk.DISABLED)
             self.stop_btn.config(state=tk.DISABLED)
             self.pause_btn.config(text="暂停", command=self.pause_sending)
+            try:
+                self._hide_float_panel()
+                self.root.deiconify()
+            except Exception:
+                pass
             
             self.log_message("发送已停止")
             self.current_status_var.set("状态: 已停止")
@@ -644,6 +756,11 @@ class MainWindow:
         self.pause_btn.config(state=tk.DISABLED)
         self.stop_btn.config(state=tk.DISABLED)
         self.pause_btn.config(text="暂停", command=self.pause_sending)
+        try:
+            self._hide_float_panel()
+            self.root.deiconify()
+        except Exception:
+            pass
         
         self.log_message("消息发送任务完成")
         self.log_message(f"统计信息: {stats}")
@@ -713,6 +830,19 @@ class MainWindow:
                 # 更新进度
                 progress_info = self.task_executor.get_progress_info()
                 self.update_progress(progress_info)
+                try:
+                    total = progress_info.get('total_tasks', 0)
+                    completed = progress_info.get('completed_tasks', 0)
+                    failed = progress_info.get('failed_tasks', 0)
+                    if hasattr(self, 'float_progress_var'):
+                        self.float_progress_var.set(f"进度: {completed + failed}/{total}")
+                        try:
+                            if hasattr(self, 'float_win') and self.float_win:
+                                self.float_win.lift()
+                        except Exception:
+                            pass
+                except Exception:
+                    pass
                 
                 # 更新当前任务
                 current_task = progress_info.get('current_task')
@@ -957,11 +1087,22 @@ class MainWindow:
                     'password': self.db_pass_entry.get().strip() if hasattr(self, 'db_pass_entry') else 'root',
                     'database': self.db_name_entry.get().strip() if hasattr(self, 'db_name_entry') else 'world'
                 }
+                ,
+                'TagAPI': {
+                    'url': self.tag_api_entry.get().strip() if hasattr(self, 'tag_api_entry') else ''
+                }
+                ,
+                'SalutationConfig': {
+                    'prefix': self.sal_prefix_entry.get().strip() if hasattr(self, 'sal_prefix_entry') else '',
+                    'suffix': self.sal_suffix_entry.get().strip() if hasattr(self, 'sal_suffix_entry') else '',
+                    'separator': self.sal_sep_entry.get().strip() if hasattr(self, 'sal_sep_entry') and self.sal_sep_entry.get().strip() else '，'
+                }
             }
             
             self.config.update_settings(settings)
             try:
-                self._post_validation = True
+                # 保存配置时不触发快捷键验证
+                self._post_validation = False
                 self.init_hotkeys()
             except Exception as e:
                 self.log_message(f"快捷键重新注册失败: {str(e)}", "warning")
@@ -1030,6 +1171,19 @@ class MainWindow:
             try:
                 if hasattr(self, 'user_list_frame'):
                     self._init_db_fields()
+            except Exception:
+                pass
+            # 移除调试设置相关加载
+            try:
+                if hasattr(self, 'sal_prefix_entry'):
+                    self.sal_prefix_entry.delete(0, tk.END)
+                    self.sal_prefix_entry.insert(0, self.config.get('SalutationConfig','prefix',''))
+                if hasattr(self, 'sal_suffix_entry'):
+                    self.sal_suffix_entry.delete(0, tk.END)
+                    self.sal_suffix_entry.insert(0, self.config.get('SalutationConfig','suffix',''))
+                if hasattr(self, 'sal_sep_entry'):
+                    self.sal_sep_entry.delete(0, tk.END)
+                    self.sal_sep_entry.insert(0, self.config.get('SalutationConfig','separator','，'))
             except Exception:
                 pass
             
@@ -1163,104 +1317,366 @@ class MainWindow:
         self.pause_hotkey_entry = ttk.Entry(hotkey_frame, width=20)
         self.pause_hotkey_entry.grid(row=2, column=1, sticky=tk.W, padx=5, pady=2)
 
+        # 已移除调试设置模块
+        sal_cfg_frame = ttk.LabelFrame(self.settings_frame, text="称谓设置", padding="10")
+        sal_cfg_frame.pack(fill=tk.X, pady=(0, 10))
+        ttk.Label(sal_cfg_frame, text="前缀:").grid(row=0, column=0, sticky=tk.W)
+        self.sal_prefix_entry = ttk.Entry(sal_cfg_frame, width=20)
+        self.sal_prefix_entry.grid(row=0, column=1, sticky=tk.W, padx=5)
+        ttk.Label(sal_cfg_frame, text="后缀:").grid(row=0, column=2, sticky=tk.W)
+        self.sal_suffix_entry = ttk.Entry(sal_cfg_frame, width=20)
+        self.sal_suffix_entry.grid(row=0, column=3, sticky=tk.W, padx=5)
+        ttk.Label(sal_cfg_frame, text="分隔符:").grid(row=0, column=4, sticky=tk.W)
+        self.sal_sep_entry = ttk.Entry(sal_cfg_frame, width=8)
+        self.sal_sep_entry.grid(row=0, column=5, sticky=tk.W, padx=5)
+        try:
+            self.sal_prefix_entry.delete(0, tk.END)
+            self.sal_suffix_entry.delete(0, tk.END)
+            self.sal_sep_entry.delete(0, tk.END)
+            self.sal_prefix_entry.insert(0, self.config.get('SalutationConfig','prefix',''))
+            self.sal_suffix_entry.insert(0, self.config.get('SalutationConfig','suffix',''))
+            self.sal_sep_entry.insert(0, self.config.get('SalutationConfig','separator','，'))
+        except Exception:
+            pass
         ttk.Button(self.settings_frame, text="保存设置", command=self.save_config, style="Accent.TButton").pack(pady=10)
         ttk.Button(self.settings_frame, text="验证快捷键", command=self.enter_hotkey_validation).pack(pady=0)
 
-    def create_user_list_tab(self):
-        # 连接与查询区域
-        top = ttk.LabelFrame(self.user_list_frame, text="查询条件", padding="10")
+    def create_pre_speech_tab(self):
+        # 上：上传与编辑器
+        top = ttk.LabelFrame(self.pre_speech_frame, text="文件与模板", padding="10")
         top.pack(fill=tk.X, pady=(0, 10))
-        # 数据库配置
-        ttk.Label(top, text="数据库IP:").grid(row=0, column=0, sticky=tk.W, pady=2)
-        self.db_host_entry = ttk.Entry(top, width=18)
-        self.db_host_entry.grid(row=0, column=1, sticky=tk.W, padx=5)
-        ttk.Label(top, text="端口:").grid(row=0, column=2, sticky=tk.W, pady=2)
-        self.db_port_entry = ttk.Entry(top, width=8)
-        self.db_port_entry.grid(row=0, column=3, sticky=tk.W, padx=5)
-        ttk.Label(top, text="账户:").grid(row=0, column=4, sticky=tk.W, pady=2)
-        self.db_user_entry = ttk.Entry(top, width=12)
-        self.db_user_entry.grid(row=0, column=5, sticky=tk.W, padx=5)
-        ttk.Label(top, text="密码:").grid(row=0, column=6, sticky=tk.W, pady=2)
-        self.db_pass_entry = ttk.Entry(top, width=12, show="*")
-        self.db_pass_entry.grid(row=0, column=7, sticky=tk.W, padx=5)
-        ttk.Label(top, text="数据库:").grid(row=0, column=8, sticky=tk.W, pady=2)
-        self.db_name_entry = ttk.Entry(top, width=12)
-        self.db_name_entry.grid(row=0, column=9, sticky=tk.W, padx=5)
-        ttk.Button(top, text="测试连接", command=self._test_db).grid(row=0, column=10, sticky=tk.W, padx=5)
+        ttk.Label(top, text="Excel文件:").grid(row=0, column=0, sticky=tk.W)
+        self.ps_file_var = tk.StringVar()
+        self.ps_file_entry = ttk.Entry(top, textvariable=self.ps_file_var, width=50)
+        self.ps_file_entry.grid(row=0, column=1, sticky=tk.W, padx=5)
+        ttk.Button(top, text="浏览...", command=self._ps_browse_file).grid(row=0, column=2, sticky=tk.W)
+        ttk.Button(top, text="加载数据", command=self._ps_load_excel).grid(row=0, column=3, sticky=tk.W, padx=5)
 
-        # 条件行1：营业部、员工
-        ttk.Label(top, text="营业部名称:").grid(row=1, column=0, sticky=tk.W, pady=2)
-        self.dept_name_entry = ttk.Entry(top, width=18)
-        self.dept_name_entry.grid(row=1, column=1, sticky=tk.W, padx=5)
-        ttk.Label(top, text="员工姓名:").grid(row=1, column=2, sticky=tk.W, pady=2)
-        self.emp_name_entry = ttk.Entry(top, width=18)
-        self.emp_name_entry.grid(row=1, column=3, sticky=tk.W, padx=5)
+        editor_frame = ttk.LabelFrame(self.pre_speech_frame, text="话术模板（支持基本加粗/斜体/下划线）", padding="10")
+        editor_frame.pack(fill=tk.X, pady=(0, 10))
+        toolbar = ttk.Frame(editor_frame)
+        toolbar.pack(fill=tk.X)
+        ttk.Button(toolbar, text="加粗", command=lambda: self._ps_toggle_tag('bold')).pack(side=tk.LEFT)
+        ttk.Button(toolbar, text="斜体", command=lambda: self._ps_toggle_tag('italic')).pack(side=tk.LEFT, padx=5)
+        ttk.Button(toolbar, text="下划线", command=lambda: self._ps_toggle_tag('underline')).pack(side=tk.LEFT)
+        import tkinter.scrolledtext as st
+        self.speech_template_text = st.ScrolledText(editor_frame, height=6, font=("Segoe UI", 10))
+        self.speech_template_text.pack(fill=tk.X)
+        # 模板标签样式
+        try:
+            self.speech_template_text.tag_configure('bold', font=("Segoe UI", 10, 'bold'))
+            self.speech_template_text.tag_configure('italic', font=("Segoe UI", 10, 'italic'))
+            self.speech_template_text.tag_configure('underline', underline=True)
+        except Exception:
+            pass
 
-        # 条件行2：性别、资金账号绑定
-        ttk.Label(top, text="性别:").grid(row=2, column=0, sticky=tk.W, pady=2)
-        self.gender_var = tk.StringVar(value="all")
-        ttk.Radiobutton(top, text="全部", variable=self.gender_var, value="all").grid(row=2, column=1, sticky=tk.W)
-        ttk.Radiobutton(top, text="男", variable=self.gender_var, value="1").grid(row=2, column=2, sticky=tk.W)
-        ttk.Radiobutton(top, text="女", variable=self.gender_var, value="2").grid(row=2, column=3, sticky=tk.W)
-        ttk.Radiobutton(top, text="未知", variable=self.gender_var, value="0").grid(row=2, column=4, sticky=tk.W)
+        sal_frame = ttk.LabelFrame(self.pre_speech_frame, text="称谓设置与模式", padding="10")
+        sal_frame.pack(fill=tk.X, pady=(0, 10))
+        self.salutation_mode_var = tk.StringVar(value='default')
+        ttk.Radiobutton(sal_frame, text="无称谓", value='none', variable=self.salutation_mode_var).grid(row=0, column=0, sticky=tk.W)
+        ttk.Radiobutton(sal_frame, text="有称谓（姓氏+总）", value='default', variable=self.salutation_mode_var).grid(row=0, column=1, sticky=tk.W, padx=5)
+        ttk.Radiobutton(sal_frame, text="按性别（女士/先生）", value='gender', variable=self.salutation_mode_var).grid(row=0, column=2, sticky=tk.W, padx=5)
+        ttk.Radiobutton(sal_frame, text="按职业（老师优先）", value='profession', variable=self.salutation_mode_var).grid(row=0, column=3, sticky=tk.W, padx=5)
+        ttk.Label(sal_frame, text="前缀:").grid(row=1, column=0, sticky=tk.W, pady=(8,2))
+        self.sal_prefix_entry = ttk.Entry(sal_frame, width=20)
+        self.sal_prefix_entry.grid(row=1, column=1, sticky=tk.W, padx=5)
+        ttk.Label(sal_frame, text="后缀:").grid(row=1, column=2, sticky=tk.W)
+        self.sal_suffix_entry = ttk.Entry(sal_frame, width=20)
+        self.sal_suffix_entry.grid(row=1, column=3, sticky=tk.W, padx=5)
+        ttk.Label(sal_frame, text="分隔符:").grid(row=1, column=4, sticky=tk.W)
+        self.sal_sep_entry = ttk.Entry(sal_frame, width=8)
+        self.sal_sep_entry.grid(row=1, column=5, sticky=tk.W, padx=5)
+        try:
+            self.sal_prefix_entry.insert(0, self.config.get('SalutationConfig','prefix',''))
+            self.sal_suffix_entry.insert(0, self.config.get('SalutationConfig','suffix',''))
+            self.sal_sep_entry.insert(0, self.config.get('SalutationConfig','separator','，'))
+        except Exception:
+            pass
+        def _bind_save(entry, key):
+            def _on_change(_):
+                try:
+                    val = entry.get().strip()
+                    self.config.set('SalutationConfig', key, val)
+                except Exception:
+                    pass
+            entry.bind('<KeyRelease>', _on_change)
+        _bind_save(self.sal_prefix_entry, 'prefix')
+        _bind_save(self.sal_suffix_entry, 'suffix')
+        _bind_save(self.sal_sep_entry, 'separator')
+        ttk.Radiobutton(sal_frame, text="自定义组合", value='custom', variable=self.salutation_mode_var).grid(row=0, column=4, sticky=tk.W, padx=5)
 
-        ttk.Label(top, text="资金账号绑定:").grid(row=2, column=5, sticky=tk.W, pady=2)
-        self.fa_var = tk.StringVar(value="all")
-        ttk.Radiobutton(top, text="全部", variable=self.fa_var, value="all").grid(row=2, column=6, sticky=tk.W)
-        ttk.Radiobutton(top, text="已绑定", variable=self.fa_var, value="bound").grid(row=2, column=7, sticky=tk.W)
-        ttk.Radiobutton(top, text="未绑定", variable=self.fa_var, value="unbound").grid(row=2, column=8, sticky=tk.W)
+        act_bar = ttk.Frame(self.pre_speech_frame)
+        act_bar.pack(fill=tk.X, pady=(0, 10))
+        ttk.Button(act_bar, text="生成话术", command=self._ps_generate_speech).pack(side=tk.LEFT)
+        ttk.Button(act_bar, text="导出模板（A+E）", command=self._ps_export_template).pack(side=tk.LEFT, padx=5)
+        ttk.Button(act_bar, text="导出完整（A–E）", command=self._ps_export_full).pack(side=tk.LEFT)
 
-        # 条件行3：客户标签（分组多选）
-        tags_frame = ttk.LabelFrame(self.user_list_frame, text="客户标签（多选）", padding="10")
-        tags_frame.pack(fill=tk.X, pady=(0, 10))
-        self.tags_tree = ttk.Treeview(tags_frame, columns=("标签"), show="tree", height=8)
-        self.tags_tree.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
-        tags_scroll = ttk.Scrollbar(tags_frame, orient=tk.VERTICAL, command=self.tags_tree.yview)
-        self.tags_tree.configure(yscrollcommand=tags_scroll.set)
-        tags_scroll.pack(side=tk.RIGHT, fill=tk.Y)
-
-        # 操作按钮
-        btn_bar = ttk.Frame(self.user_list_frame)
-        btn_bar.pack(fill=tk.X, pady=(0, 10))
-        ttk.Button(btn_bar, text="重置", command=self._reset_user_filters).pack(side=tk.LEFT)
-        ttk.Button(btn_bar, text="查询", command=self._query_user_list).pack(side=tk.LEFT, padx=5)
-
-        # 结果区域
-        result_frame = ttk.LabelFrame(self.user_list_frame, text="查询结果", padding="10")
+        # 下：预览与分页
+        result_frame = ttk.LabelFrame(self.pre_speech_frame, text="数据预览", padding="10")
         result_frame.pack(fill=tk.BOTH, expand=True)
-
         top_bar = ttk.Frame(result_frame)
         top_bar.pack(fill=tk.X)
-        self.total_label_var = tk.StringVar(value="总数: 0")
-        ttk.Label(top_bar, textvariable=self.total_label_var).pack(side=tk.LEFT)
+        ttk.Label(top_bar, text="每页:").pack(side=tk.LEFT)
+        self.ps_page_size_var = tk.IntVar(value=50)
+        ttk.Spinbox(top_bar, from_=20, to=200, increment=10, textvariable=self.ps_page_size_var, width=8).pack(side=tk.LEFT, padx=5)
+        ttk.Button(top_bar, text="上一页", command=lambda: self._ps_turn_page(-1)).pack(side=tk.LEFT)
+        ttk.Button(top_bar, text="下一页", command=lambda: self._ps_turn_page(1)).pack(side=tk.LEFT, padx=5)
+        self.ps_page_info_var = tk.StringVar(value="第 1 页")
+        ttk.Label(top_bar, textvariable=self.ps_page_info_var).pack(side=tk.LEFT, padx=10)
+        self.ps_status_var = tk.StringVar(value="")
+        self.ps_status_label = ttk.Label(top_bar, textvariable=self.ps_status_var)
+        self.ps_status_label.pack(side=tk.RIGHT)
 
-        ttk.Label(top_bar, text="每页:").pack(side=tk.LEFT, padx=(10, 2))
-        self.page_size_var = tk.IntVar(value=20)
-        page_size = ttk.Spinbox(top_bar, from_=10, to=200, increment=10, textvariable=self.page_size_var, width=6)
-        page_size.pack(side=tk.LEFT)
-        ttk.Button(top_bar, text="上一页", command=lambda: self._turn_page(-1)).pack(side=tk.LEFT, padx=5)
-        ttk.Button(top_bar, text="下一页", command=lambda: self._turn_page(1)).pack(side=tk.LEFT)
-        self.page_info_var = tk.StringVar(value="第 1 页")
-        ttk.Label(top_bar, textvariable=self.page_info_var).pack(side=tk.LEFT, padx=10)
-
-        ttk.Label(top_bar, text="排序:").pack(side=tk.LEFT, padx=(20, 2))
-        self.sort_col_var = tk.StringVar(value="update_at")
-        self.sort_dir_var = tk.StringVar(value="DESC")
-        self.sort_col_combo = ttk.Combobox(top_bar, values=["name","gender","fund_account","corp_name","corp_full_name","position","unionid","update_at","employee_name","dept_name"], width=16, state="readonly", textvariable=self.sort_col_var)
-        self.sort_col_combo.pack(side=tk.LEFT)
-        self.sort_dir_combo = ttk.Combobox(top_bar, values=["ASC","DESC"], width=6, state="readonly", textvariable=self.sort_dir_var)
-        self.sort_dir_combo.pack(side=tk.LEFT, padx=5)
-        ttk.Button(top_bar, text="列筛选", command=self._column_filter_dialog).pack(side=tk.RIGHT)
-
-        cols = ("external_userid","name","gender","fund_account","corp_name","corp_full_name","position","unionid","update_at","employee_name","dept_name")
-        self.user_tree = ttk.Treeview(result_frame, columns=cols, show="headings", height=14)
+        cols = ("客户昵称","客户姓名","客户性别","职业","生成话术")
+        self.preview_tree = ttk.Treeview(result_frame, columns=cols, show="headings", height=14)
         for c in cols:
-            self.user_tree.heading(c, text=c)
-            self.user_tree.column(c, width=120)
-        self.user_tree.pack(fill=tk.BOTH, expand=True)
+            self.preview_tree.heading(c, text=c)
+            self.preview_tree.column(c, width=140)
+        self.preview_tree.pack(fill=tk.BOTH, expand=True)
 
-        self._init_db_fields()
-        self._load_tags()
+    def _ps_browse_file(self):
+        try:
+            fp = filedialog.askopenfilename(title="选择Excel文件", filetypes=[("Excel文件","*.xlsx *.xls")])
+            if fp:
+                self.ps_file_var.set(fp)
+        except Exception:
+            pass
+
+    def _ps_load_excel(self):
+        try:
+            import pandas as pd
+            path = self.ps_file_var.get().strip()
+            if not path:
+                messagebox.showerror("错误","请先选择Excel文件")
+                return
+            self._ps_set_status("加载中...","orange")
+            df = pd.read_excel(path)
+            required = ["客户昵称","客户姓名"]
+            for col in required:
+                if col not in df.columns:
+                    messagebox.showerror("错误", f"缺少必填列: {col}")
+                    self._ps_set_status("加载失败","red")
+                    return
+            for opt in ["客户性别","职业"]:
+                if opt not in df.columns:
+                    df[opt] = ""
+            try:
+                conv_m = 0
+                conv_f = 0
+                other = 0
+                def _map_gender(v):
+                    nonlocal conv_m, conv_f, other
+                    s = '' if pd.isna(v) else str(v).strip()
+                    if s == '0':
+                        conv_m += 1
+                        return '男性'
+                    if s == '1':
+                        conv_f += 1
+                        return '女性'
+                    if s in ('男','男性','male','Male','M'):
+                        return '男性'
+                    if s in ('女','女性','female','Female','F'):
+                        return '女性'
+                    if s == '':
+                        other += 1
+                        return ''
+                    other += 1
+                    return s
+                df['客户性别'] = df['客户性别'].apply(_map_gender)
+                try:
+                    self.log_message(f"导入性别转换：0→男性={conv_m}，1→女性={conv_f}，其他/空={other}")
+                except Exception:
+                    pass
+            except Exception:
+                pass
+            if "生成话术" not in df.columns:
+                df["生成话术"] = ""
+            self.speech_df = df
+            self._ps_set_status("加载完成","green")
+            self._ps_update_preview_page(reset=True)
+            self._ps_debug_log(f"加载数据: 行数={len(df)} 列={list(df.columns)}")
+        except Exception as e:
+            messagebox.showerror("错误", str(e))
+            self._ps_set_status("加载失败","red")
+
+    def _ps_toggle_tag(self, tag: str):
+        try:
+            rng = self.speech_template_text.tag_ranges('sel')
+            if rng:
+                if self.speech_template_text.tag_ranges(tag):
+                    self.speech_template_text.tag_remove(tag, rng[0], rng[1])
+                else:
+                    self.speech_template_text.tag_add(tag, rng[0], rng[1])
+        except Exception:
+            pass
+
+    def _ps_generate_speech(self):
+        try:
+            import time
+            t0 = time.time()
+            if not hasattr(self, 'speech_df') or self.speech_df is None:
+                messagebox.showerror("错误","请先加载数据")
+                return
+            mode = self.salutation_mode_var.get()
+            body = self.speech_template_text.get('1.0', tk.END).strip()
+            if not body:
+                messagebox.showerror("错误","请先编辑话术模板")
+                return
+            df = self.speech_df
+            res = []
+            prefix = self.sal_prefix_entry.get().strip() if hasattr(self, 'sal_prefix_entry') else ''
+            suffix = self.sal_suffix_entry.get().strip() if hasattr(self, 'sal_suffix_entry') else ''
+            sep = self.sal_sep_entry.get().strip() if hasattr(self, 'sal_sep_entry') and self.sal_sep_entry.get().strip() else '，'
+            for _, row in df.iterrows():
+                nickname = str(row.get('客户昵称') or '').strip()
+                name = str(row.get('客户姓名') or '').strip()
+                gender = str(row.get('客户性别') or '').strip()
+                job = str(row.get('职业') or '').strip()
+                sal = self._ps_make_salutation(mode, name, nickname, gender, job)
+                surname = self._ps_extract_surname(name) or self._ps_extract_surname(nickname) or ''
+                prefix_fmt = self._ps_format_with_vars(prefix, surname, nickname, name, gender, job)
+                suffix_fmt = self._ps_format_with_vars(suffix, surname, nickname, name, gender, job)
+                composed = (prefix_fmt + (sal or '') + suffix_fmt).strip()
+                text = (composed + sep + body) if composed else body
+                res.append(text)
+            df['生成话术'] = res
+            self._ps_update_preview_page(reset=False)
+            dt = time.time() - t0
+            self._ps_set_status(f"生成完成（{len(df)} 条，用时 {dt:.2f}s）","green")
+            self._ps_debug_log(f"生成示例: {res[:3]}")
+        except Exception as e:
+            messagebox.showerror("错误", str(e))
+            self._ps_set_status("生成失败","red")
+
+    def _ps_make_salutation(self, mode: str, name: str, nickname: str, gender: str, job: str) -> str:
+        sn = self._ps_extract_surname(name) or self._ps_extract_surname(nickname) or ''
+        if mode == 'none':
+            return ''
+        if mode == 'gender':
+            if gender in ('女性','女') or ('女' in gender):
+                return (sn + '女士') if sn else '女士'
+            if gender in ('男性','男') or ('男' in gender):
+                return (sn + '先生') if sn else '先生'
+            mode = 'default'
+        if mode == 'profession':
+            if job == '老师' or ('老师' in job):
+                return (sn + '老师') if sn else '老师'
+            mode = 'default'
+        if sn:
+            return sn + '总'
+        return '尊敬的客户'
+
+    def _ps_extract_surname(self, text: str) -> str:
+        try:
+            t = (text or '').strip()
+            if not t:
+                return ''
+            ch = t[0]
+            # 简单中文姓氏识别（一个字）
+            return ch
+        except Exception:
+            return ''
+
+    def _ps_format_with_vars(self, template: str, surname: str, nickname: str, name: str, gender: str, job: str) -> str:
+        try:
+            t = template or ''
+            return (t.replace('{姓氏}', surname)
+                    .replace('{昵称}', nickname)
+                    .replace('{姓名}', name)
+                    .replace('{性别}', gender)
+                    .replace('{职业}', job))
+        except Exception:
+            return template or ''
+
+    def _ps_update_preview_page(self, reset: bool):
+        try:
+            if reset:
+                self._ps_page_index = 1
+            page = getattr(self, '_ps_page_index', 1)
+            size = int(self.ps_page_size_var.get() or 50)
+            start = (page - 1) * size
+            end = start + size
+            df = self.speech_df if hasattr(self, 'speech_df') else None
+            for item in self.preview_tree.get_children():
+                self.preview_tree.delete(item)
+            if df is None or len(df) == 0:
+                self._ps_set_status("未查询到相关数据","grey")
+                return
+            sub = df.iloc[start:end]
+            for _, r in sub.iterrows():
+                self.preview_tree.insert('', tk.END, values=(r['客户昵称'], r['客户姓名'], r['客户性别'], r['职业'], r['生成话术']))
+            total_pages = max(1, (len(df) + size - 1)//size)
+            self.ps_page_info_var.set(f"第 {page} 页 / 共 {total_pages} 页")
+        except Exception:
+            pass
+
+    def _ps_turn_page(self, delta: int):
+        try:
+            p = getattr(self, '_ps_page_index', 1)
+            p = max(1, p + delta)
+            self._ps_page_index = p
+            self._ps_update_preview_page(reset=False)
+        except Exception:
+            pass
+
+    def _ps_export_template(self):
+        try:
+            import pandas as pd
+            import datetime
+            if not hasattr(self, 'speech_df') or self.speech_df is None or len(self.speech_df) == 0:
+                messagebox.showerror("错误","暂无可导出的数据")
+                return
+            df = self.speech_df[['客户昵称','生成话术']].copy()
+            ts = datetime.datetime.now().strftime('%Y%m%d_%H%M%S')
+            path = filedialog.asksaveasfilename(title="保存模板为", defaultextension=f"_模板_{ts}.xlsx", filetypes=[("Excel文件","*.xlsx")])
+            if not path:
+                return
+            with pd.ExcelWriter(path, engine='openpyxl') as w:
+                df.to_excel(w, index=False)
+            messagebox.showinfo("成功","导出模板完成")
+            self._ps_debug_log(f"导出模板: {path}")
+        except Exception as e:
+            messagebox.showerror("错误", str(e))
+
+    def _ps_export_full(self):
+        try:
+            import pandas as pd
+            import datetime
+            if not hasattr(self, 'speech_df') or self.speech_df is None or len(self.speech_df) == 0:
+                messagebox.showerror("错误","暂无可导出的数据")
+                return
+            df = self.speech_df[['客户昵称','客户姓名','客户性别','职业','生成话术']].copy()
+            ts = datetime.datetime.now().strftime('%Y%m%d_%H%M%S')
+            path = filedialog.asksaveasfilename(title="保存完整数据为", defaultextension=f"_完整_{ts}.xlsx", filetypes=[("Excel文件","*.xlsx")])
+            if not path:
+                return
+            with pd.ExcelWriter(path, engine='openpyxl') as w:
+                df.to_excel(w, index=False)
+            messagebox.showinfo("成功","导出完整数据完成")
+            self._ps_debug_log(f"导出完整: {path}")
+        except Exception as e:
+            messagebox.showerror("错误", str(e))
+
+    def _ps_set_status(self, text: str, color: str):
+        try:
+            self.ps_status_var.set(text)
+            try:
+                self.ps_status_label.config(foreground=color or 'black')
+            except Exception:
+                pass
+        except Exception:
+            pass
+
+    def _ps_debug_log(self, msg: str):
+        try:
+            if hasattr(self, 'debug_enabled_var') and self.debug_enabled_var.get():
+                print(msg)
+                try:
+                    self.log_message(msg)
+                except Exception:
+                    pass
+        except Exception:
+            pass
 
     def _init_db_fields(self):
         try:
@@ -1321,10 +1737,19 @@ class MainWindow:
         except Exception:
             return None
 
-    def _load_tags(self):
+    def _load_tags_on_open(self):
+        try:
+            url = self.config.get('TagAPI','url','').strip()
+            if url:
+                self._load_tags_api(url)
+        except Exception:
+            pass
+
+    def _load_tags_db(self):
         try:
             conn = self._db_connect()
             if not conn:
+                self._show_tags_empty(True)
                 return
             cur = conn.cursor()
             cur.execute("SELECT group_name, tag_name FROM dwd_m_wework_customer_tag GROUP BY group_name, tag_name ORDER BY group_name, tag_name")
@@ -1335,10 +1760,55 @@ class MainWindow:
                 if g not in groups:
                     groups[g] = []
                 groups[g].append(t)
+            self._render_tags(groups)
+        except Exception:
+            self._show_tags_empty(True)
+
+    def _load_tags_api(self, url: str):
+        try:
+            import urllib.request, json
+            self.tags_status_var.set("标签加载中...")
+            self.tags_status_label.pack(side=tk.TOP, anchor=tk.W)
+            with urllib.request.urlopen(url, timeout=5) as resp:
+                data = resp.read().decode('utf-8')
+                payload = json.loads(data)
+            groups = {}
+            if isinstance(payload, dict):
+                groups = payload.get('groups', {})
+            elif isinstance(payload, list):
+                for item in payload:
+                    g = item.get('group_name')
+                    t = item.get('tag_name')
+                    if g:
+                        groups.setdefault(g, []).append(t)
+            self._render_tags(groups)
+        except Exception:
+            self._show_tags_empty(True)
+        finally:
+            self.tags_status_var.set("")
+            self.tags_status_label.pack_forget()
+
+    def _render_tags(self, groups: dict):
+        try:
+            for item in self.tags_tree.get_children():
+                self.tags_tree.delete(item)
+            if not groups:
+                self._show_tags_empty(True)
+                return
+            self._show_tags_empty(False)
             for g, tags in groups.items():
                 gid = self.tags_tree.insert('', tk.END, text=g)
-                for t in tags:
+                for t in tags or []:
                     self.tags_tree.insert(gid, tk.END, text=t)
+        except Exception:
+            self._show_tags_empty(True)
+
+    def _show_tags_empty(self, empty: bool):
+        try:
+            if empty:
+                self.tags_empty_label.pack(side=tk.TOP, anchor=tk.W)
+            else:
+                self.tags_empty_label.pack_forget()
         except Exception:
             pass
 
@@ -1394,9 +1864,15 @@ class MainWindow:
 
     def _query_user_list(self):
         try:
+            self._set_query_status("查询中...", "orange")
+            try:
+                self.query_btn.config(state=tk.DISABLED)
+            except Exception:
+                pass
             conn = self._db_connect()
             if not conn:
                 messagebox.showerror("失败","数据库连接失败，请检查依赖或参数")
+                self._set_query_status("查询失败", "red")
                 return
             cur = conn.cursor()
             dept = self.dept_name_entry.get().strip()
@@ -1441,6 +1917,7 @@ class MainWindow:
                 "LEFT JOIN dwd_m_wework_deptinfo d ON d.id=y.main_department "
                 f"WHERE {where_sql}"
             )
+            self._debug_print_sql(count_sql, params)
             cur.execute(count_sql, params)
             total = cur.fetchone()[0]
             self.total_label_var.set(f"总数: {total}")
@@ -1455,15 +1932,61 @@ class MainWindow:
                 f"ORDER BY {sort_col} {sort_dir} "
                 "LIMIT %s OFFSET %s"
             )
+            self._debug_print_sql(sql, params + [page_size, offset])
             cur.execute(sql, params + [page_size, offset])
             rows = cur.fetchall()
             conn.close()
             for item in self.user_tree.get_children():
                 self.user_tree.delete(item)
-            for r in rows:
-                self.user_tree.insert('', tk.END, values=r)
+            if not rows:
+                self._set_query_status("未查询到相关数据", "grey")
+                messagebox.showinfo("提示", "未查询到相关数据")
+            else:
+                for r in rows:
+                    self.user_tree.insert('', tk.END, values=r)
+                self._set_query_status("", "")
         except Exception as e:
             messagebox.showerror("失败", str(e))
+            self._set_query_status("查询失败", "red")
+        finally:
+            try:
+                self.query_btn.config(state=tk.NORMAL)
+            except Exception:
+                pass
+
+    def _set_query_status(self, text: str, color: str):
+        try:
+            if not hasattr(self, 'query_status_var'):
+                self.query_status_var = tk.StringVar(value="")
+                if hasattr(self, 'user_list_frame'):
+                    bar = ttk.Frame(self.user_list_frame)
+                    bar.pack(fill=tk.X, pady=(0, 0))
+                    self.query_status_label = ttk.Label(bar, textvariable=self.query_status_var)
+                    self.query_status_label.pack(side=tk.LEFT)
+            self.query_status_var.set(text)
+            try:
+                self.query_status_label.config(foreground=color or "black")
+            except Exception:
+                pass
+        except Exception:
+            pass
+
+    def _debug_print_sql(self, sql: str, params: list):
+        try:
+            if self.debug_enabled_var.get():
+                def q(v):
+                    if isinstance(v, (int, float)):
+                        return str(v)
+                    return "'" + str(v).replace("'","''") + "'"
+                s = sql
+                out = s + "\nParams: [" + ", ".join(q(p) for p in params) + "]"
+                print(out)
+                try:
+                    self.log_message(out)
+                except Exception:
+                    pass
+        except Exception:
+            pass
 
     def enter_hotkey_validation(self):
         """进入快捷键监听验证模式"""

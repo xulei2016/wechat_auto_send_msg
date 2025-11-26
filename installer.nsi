@@ -3,7 +3,7 @@ Unicode true
 ; WeWorkAutoSender 安装脚本
 
 !define PRODUCT_NAME "企业微信消息发送器"
-!define PRODUCT_VERSION "1.1.59"
+!define PRODUCT_VERSION "1.2.4"
 !define PRODUCT_PUBLISHER "LayHsu"
 !define PRODUCT_WEB_SITE "https://github.com/xulei2016/wechat_auto_send_msg"
 !define PRODUCT_DIR_REGKEY "Software\Microsoft\Windows\CurrentVersion\App Paths\WeWorkAutoSender.exe"

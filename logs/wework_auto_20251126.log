@@ -1,0 +1,282 @@
+2025-11-26 20:35:51 - root - INFO - 日志系统初始化完成
+2025-11-26 20:35:51 - root - INFO - 企业微信自动化消息发送软件启动 (Tkinter版本)
+2025-11-26 20:35:52 - src.gui.main_window_tkinter - INFO - 主界面初始化完成
+2025-11-26 22:07:32 - root - INFO - 应用程序正常退出
+2025-11-26 22:08:00 - root - INFO - 日志系统初始化完成
+2025-11-26 22:08:00 - root - INFO - 企业微信自动化消息发送软件启动 (Tkinter版本)
+2025-11-26 22:08:01 - src.gui.main_window_tkinter - INFO - 主界面初始化完成
+2025-11-26 22:35:57 - root - INFO - 应用程序正常退出
+2025-11-26 22:43:02 - root - INFO - 日志系统初始化完成
+2025-11-26 22:43:02 - root - INFO - 企业微信自动化消息发送软件启动 (Tkinter版本)
+2025-11-26 22:43:03 - src.gui.main_window_tkinter - INFO - 主界面初始化完成
+2025-11-26 22:46:18 - src.modules.excel_reader - INFO - 成功读取Excel文件: examples/customers.xlsx
+2025-11-26 22:46:18 - src.modules.excel_reader - INFO - 数据行数: 5, 列数: 3
+2025-11-26 22:46:18 - src.modules.excel_reader - INFO - 列名: 客户昵称, 消息内容, 备注
+2025-11-26 22:46:18 - src.modules.excel_reader - INFO - 检测到的列: {'customer_name': 0, 'message_content': 1}
+2025-11-26 22:46:18 - src.modules.excel_reader - INFO - 获取到 5 条有效客户数据
+2025-11-26 22:46:29 - src.modules.task_engine - INFO - 添加任务: task_1 - 张三
+2025-11-26 22:46:29 - src.modules.task_engine - INFO - 添加任务: task_2 - 李四
+2025-11-26 22:46:29 - src.modules.task_engine - INFO - 添加任务: task_3 - 王五
+2025-11-26 22:46:29 - src.modules.task_engine - INFO - 添加任务: task_4 - 赵六
+2025-11-26 22:46:29 - src.modules.task_engine - INFO - 添加任务: task_5 - 钱七
+2025-11-26 22:46:29 - src.modules.task_engine - INFO - 工作线程启动
+2025-11-26 22:46:29 - src.modules.task_engine - INFO - 开始执行任务: task_1
+2025-11-26 22:46:29 - src.modules.task_engine - INFO - 监控线程启动
+2025-11-26 22:46:29 - src.modules.task_engine - INFO - 任务执行器已启动
+2025-11-26 22:46:29 - src.modules.wework_controller - INFO - 开始向客户 '张三' 发送消息
+2025-11-26 22:46:29 - src.modules.wework_controller - INFO - 正在连接企业微信客户端...
+2025-11-26 22:46:30 - src.modules.wework_controller - INFO - 通过uiautomation成功连接企业微信
+2025-11-26 22:46:31 - src.modules.wework_controller - INFO - 企业微信窗口已激活
+2025-11-26 22:46:31 - src.modules.wework_controller - INFO - 搜索客户: 张三
+2025-11-26 22:46:33 - src.modules.wework_controller - INFO - 客户搜索完成: 张三
+2025-11-26 22:46:33 - src.modules.wework_controller - INFO - 获取到聊天窗口昵称: ControlType: PaneControl    ClassName: TitleBarWindow    AutomationId:     Rect: (0,0,1920,28)[1920x28]    Name:     Handle: 0x2000CE(2097358)
+2025-11-26 22:46:33 - src.modules.wework_controller - INFO - 成功进入与 '张三' 的聊天窗口
+2025-11-26 22:46:33 - src.modules.wework_controller - INFO - 准备发送消息: 您好！这是第一条测试消息。...
+2025-11-26 22:46:34 - src.modules.wework_controller - INFO - 使用剪贴板粘贴消息
+2025-11-26 22:46:34 - src.modules.wework_controller - INFO - 消息发送完成
+2025-11-26 22:46:34 - src.modules.wework_controller - INFO - 成功向客户 '张三' 发送消息
+2025-11-26 22:46:34 - src.modules.task_engine - INFO - 任务成功: task_1 - 发送成功
+2025-11-26 22:46:34 - src.modules.excel_reader - INFO - 回写第 1 行状态: 成功 备注: 成功
+2025-11-26 22:46:34 - src.modules.task_engine - INFO - 开始执行任务: task_2
+2025-11-26 22:46:34 - src.modules.wework_controller - INFO - 开始向客户 '李四' 发送消息
+2025-11-26 22:46:35 - src.modules.wework_controller - INFO - 企业微信窗口已激活
+2025-11-26 22:46:35 - src.modules.wework_controller - INFO - 搜索客户: 李四
+2025-11-26 22:46:37 - src.modules.wework_controller - INFO - 客户搜索完成: 李四
+2025-11-26 22:46:38 - src.modules.wework_controller - INFO - 获取到聊天窗口昵称: ControlType: PaneControl    ClassName: TitleBarWindow    AutomationId:     Rect: (0,0,1920,28)[1920x28]    Name:     Handle: 0x2000CE(2097358)
+2025-11-26 22:46:38 - src.modules.wework_controller - INFO - 成功进入与 '李四' 的聊天窗口
+2025-11-26 22:46:38 - src.modules.wework_controller - INFO - 准备发送消息: 您好！这是第二条测试消息。...
+2025-11-26 22:46:38 - src.modules.wework_controller - INFO - 使用剪贴板粘贴消息
+2025-11-26 22:46:39 - src.modules.wework_controller - INFO - 消息发送完成
+2025-11-26 22:46:39 - src.modules.wework_controller - INFO - 成功向客户 '李四' 发送消息
+2025-11-26 22:46:39 - src.modules.task_engine - INFO - 任务成功: task_2 - 发送成功
+2025-11-26 22:46:39 - src.modules.excel_reader - INFO - 回写第 2 行状态: 成功 备注: 成功
+2025-11-26 22:46:39 - src.modules.task_engine - INFO - 开始执行任务: task_3
+2025-11-26 22:46:39 - src.modules.wework_controller - INFO - 开始向客户 '王五' 发送消息
+2025-11-26 22:46:40 - src.modules.wework_controller - INFO - 企业微信窗口已激活
+2025-11-26 22:46:40 - src.modules.wework_controller - INFO - 搜索客户: 王五
+2025-11-26 22:46:42 - src.modules.wework_controller - INFO - 客户搜索完成: 王五
+2025-11-26 22:46:42 - src.modules.wework_controller - INFO - 获取到聊天窗口昵称: ControlType: PaneControl    ClassName: TitleBarWindow    AutomationId:     Rect: (0,0,1920,28)[1920x28]    Name:     Handle: 0x2000CE(2097358)
+2025-11-26 22:46:42 - src.modules.wework_controller - INFO - 成功进入与 '王五' 的聊天窗口
+2025-11-26 22:46:42 - src.modules.wework_controller - INFO - 准备发送消息: 您好！这是第三条测试消息。...
+2025-11-26 22:46:43 - src.modules.wework_controller - INFO - 使用剪贴板粘贴消息
+2025-11-26 22:46:43 - src.modules.wework_controller - INFO - 消息发送完成
+2025-11-26 22:46:43 - src.modules.wework_controller - INFO - 成功向客户 '王五' 发送消息
+2025-11-26 22:46:43 - src.modules.task_engine - INFO - 任务成功: task_3 - 发送成功
+2025-11-26 22:46:43 - src.modules.excel_reader - INFO - 回写第 3 行状态: 成功 备注: 成功
+2025-11-26 22:46:43 - src.modules.task_engine - INFO - 开始执行任务: task_4
+2025-11-26 22:46:43 - src.modules.wework_controller - INFO - 开始向客户 '赵六' 发送消息
+2025-11-26 22:46:44 - src.modules.wework_controller - INFO - 企业微信窗口已激活
+2025-11-26 22:46:44 - src.modules.wework_controller - INFO - 搜索客户: 赵六
+2025-11-26 22:46:46 - src.modules.wework_controller - INFO - 客户搜索完成: 赵六
+2025-11-26 22:46:47 - src.modules.wework_controller - INFO - 获取到聊天窗口昵称: ControlType: PaneControl    ClassName: TitleBarWindow    AutomationId:     Rect: (0,0,1920,28)[1920x28]    Name:     Handle: 0x2000CE(2097358)
+2025-11-26 22:46:47 - src.modules.wework_controller - INFO - 成功进入与 '赵六' 的聊天窗口
+2025-11-26 22:46:47 - src.modules.wework_controller - INFO - 准备发送消息: 您好！这是第四条测试消息。...
+2025-11-26 22:46:47 - src.modules.wework_controller - INFO - 使用剪贴板粘贴消息
+2025-11-26 22:46:48 - src.modules.wework_controller - INFO - 消息发送完成
+2025-11-26 22:46:48 - src.modules.wework_controller - INFO - 成功向客户 '赵六' 发送消息
+2025-11-26 22:46:48 - src.modules.task_engine - INFO - 任务成功: task_4 - 发送成功
+2025-11-26 22:46:48 - src.modules.excel_reader - INFO - 回写第 4 行状态: 成功 备注: 成功
+2025-11-26 22:46:48 - src.modules.task_engine - INFO - 开始执行任务: task_5
+2025-11-26 22:46:48 - src.modules.wework_controller - INFO - 开始向客户 '钱七' 发送消息
+2025-11-26 22:46:49 - src.modules.wework_controller - INFO - 企业微信窗口已激活
+2025-11-26 22:46:49 - src.modules.wework_controller - INFO - 搜索客户: 钱七
+2025-11-26 22:46:50 - src.modules.wework_controller - INFO - 客户搜索完成: 钱七
+2025-11-26 22:46:51 - src.modules.wework_controller - INFO - 获取到聊天窗口昵称: ControlType: PaneControl    ClassName: TitleBarWindow    AutomationId:     Rect: (0,0,1920,28)[1920x28]    Name:     Handle: 0x2000CE(2097358)
+2025-11-26 22:46:51 - src.modules.wework_controller - INFO - 成功进入与 '钱七' 的聊天窗口
+2025-11-26 22:46:51 - src.modules.wework_controller - INFO - 准备发送消息: 您好！这是第五条测试消息。...
+2025-11-26 22:46:51 - src.modules.wework_controller - INFO - 使用剪贴板粘贴消息
+2025-11-26 22:46:52 - src.modules.wework_controller - INFO - 消息发送完成
+2025-11-26 22:46:52 - src.modules.wework_controller - INFO - 成功向客户 '钱七' 发送消息
+2025-11-26 22:46:52 - src.modules.task_engine - INFO - 任务成功: task_5 - 发送成功
+2025-11-26 22:46:52 - src.modules.excel_reader - INFO - 回写第 5 行状态: 成功 备注: 成功
+2025-11-26 22:46:52 - src.modules.task_engine - INFO - 所有任务已完成
+2025-11-26 22:46:52 - src.modules.task_engine - INFO - 任务执行器正在停止...
+2025-11-26 22:46:53 - src.modules.task_engine - INFO - 工作线程结束
+2025-11-26 22:46:54 - src.modules.task_engine - INFO - 监控线程结束
+2025-11-26 22:49:16 - src.modules.excel_reader - INFO - 成功读取Excel文件: examples/customers.xlsx
+2025-11-26 22:49:16 - src.modules.excel_reader - INFO - 数据行数: 5, 列数: 5
+2025-11-26 22:49:16 - src.modules.excel_reader - INFO - 列名: 客户昵称, 消息内容, 备注, 发送状态, 发送时间
+2025-11-26 22:49:16 - src.modules.excel_reader - INFO - 检测到的列: {'customer_name': 0, 'message_content': 1}
+2025-11-26 22:49:16 - src.modules.excel_reader - INFO - 获取到 5 条有效客户数据
+2025-11-26 22:49:24 - src.modules.task_engine - INFO - 添加任务: task_1 - 毛小莉-118009533
+2025-11-26 22:49:24 - src.modules.task_engine - INFO - 添加任务: task_2 - 科技强国
+2025-11-26 22:49:24 - src.modules.task_engine - INFO - 添加任务: task_3 - 毛小莉-118009533
+2025-11-26 22:49:24 - src.modules.task_engine - INFO - 添加任务: task_4 - 科技强国
+2025-11-26 22:49:24 - src.modules.task_engine - INFO - 添加任务: task_5 - 毛小莉-118009533
+2025-11-26 22:49:24 - src.modules.task_engine - INFO - 工作线程启动
+2025-11-26 22:49:24 - src.modules.task_engine - INFO - 开始执行任务: task_1
+2025-11-26 22:49:24 - src.modules.task_engine - INFO - 监控线程启动
+2025-11-26 22:49:24 - src.modules.task_engine - INFO - 任务执行器已启动
+2025-11-26 22:49:24 - src.modules.wework_controller - INFO - 开始向客户 '毛小莉-118009533' 发送消息
+2025-11-26 22:49:24 - src.modules.wework_controller - INFO - 正在连接企业微信客户端...
+2025-11-26 22:49:24 - src.modules.wework_controller - INFO - 通过uiautomation成功连接企业微信
+2025-11-26 22:49:25 - src.modules.wework_controller - INFO - 企业微信窗口已激活
+2025-11-26 22:49:25 - src.modules.wework_controller - INFO - 搜索客户: 毛小莉-118009533
+2025-11-26 22:49:27 - src.modules.wework_controller - INFO - 客户搜索完成: 毛小莉-118009533
+2025-11-26 22:49:27 - src.modules.wework_controller - INFO - 获取到聊天窗口昵称: ControlType: PaneControl    ClassName: TitleBarWindow    AutomationId:     Rect: (0,0,1920,28)[1920x28]    Name:     Handle: 0x2000CE(2097358)
+2025-11-26 22:49:27 - src.modules.wework_controller - INFO - 成功进入与 '毛小莉-118009533' 的聊天窗口
+2025-11-26 22:49:27 - src.modules.wework_controller - INFO - 准备发送消息: 毛总您好，铂、钯期货自2025年11月27日起（明日）上市，铂、钯期权自2025年11月28日起上市...
+2025-11-26 22:49:28 - src.modules.wework_controller - INFO - 使用剪贴板粘贴消息
+2025-11-26 22:49:28 - src.modules.wework_controller - INFO - 消息发送完成
+2025-11-26 22:49:28 - src.modules.wework_controller - INFO - 成功向客户 '毛小莉-118009533' 发送消息
+2025-11-26 22:49:28 - src.modules.task_engine - INFO - 任务成功: task_1 - 发送成功
+2025-11-26 22:49:28 - src.modules.excel_reader - INFO - 回写第 1 行状态: 成功 备注: 成功
+2025-11-26 22:49:28 - src.modules.task_engine - INFO - 开始执行任务: task_2
+2025-11-26 22:49:28 - src.modules.wework_controller - INFO - 开始向客户 '科技强国' 发送消息
+2025-11-26 22:49:29 - src.modules.wework_controller - INFO - 企业微信窗口已激活
+2025-11-26 22:49:29 - src.modules.wework_controller - INFO - 搜索客户: 科技强国
+2025-11-26 22:49:31 - src.modules.wework_controller - INFO - 客户搜索完成: 科技强国
+2025-11-26 22:49:32 - src.modules.wework_controller - INFO - 获取到聊天窗口昵称: ControlType: PaneControl    ClassName: WXworkWindow    AutomationId:     Rect: (1807,944,1935,984)[128x40]    Name:     Handle: 0x8114C(528716)
+2025-11-26 22:49:32 - src.modules.wework_controller - INFO - 获取到聊天窗口昵称: ControlType: PaneControl    ClassName: TitleBarWindow    AutomationId:     Rect: (0,0,1920,28)[1920x28]    Name:     Handle: 0x2000CE(2097358)
+2025-11-26 22:49:32 - src.modules.wework_controller - INFO - 成功进入与 '科技强国' 的聊天窗口
+2025-11-26 22:49:32 - src.modules.wework_controller - INFO - 准备发送消息: 毛总您好，铂、钯期货自2025年11月27日起（明日）上市，铂、钯期权自2025年11月28日起上市...
+2025-11-26 22:49:32 - src.modules.wework_controller - INFO - 使用剪贴板粘贴消息
+2025-11-26 22:49:33 - src.modules.wework_controller - INFO - 消息发送完成
+2025-11-26 22:49:33 - src.modules.wework_controller - INFO - 成功向客户 '科技强国' 发送消息
+2025-11-26 22:49:33 - src.modules.task_engine - INFO - 任务成功: task_2 - 发送成功
+2025-11-26 22:49:33 - src.modules.excel_reader - INFO - 回写第 2 行状态: 成功 备注: 成功
+2025-11-26 22:49:33 - src.modules.task_engine - INFO - 开始执行任务: task_3
+2025-11-26 22:49:33 - src.modules.wework_controller - INFO - 开始向客户 '毛小莉-118009533' 发送消息
+2025-11-26 22:49:34 - src.modules.wework_controller - INFO - 企业微信窗口已激活
+2025-11-26 22:49:34 - src.modules.wework_controller - INFO - 搜索客户: 毛小莉-118009533
+2025-11-26 22:49:35 - src.modules.wework_controller - INFO - 客户搜索完成: 毛小莉-118009533
+2025-11-26 22:49:36 - src.modules.wework_controller - INFO - 获取到聊天窗口昵称: ControlType: PaneControl    ClassName: WXworkWindow    AutomationId:     Rect: (1807,944,1935,984)[128x40]    Name:     Handle: 0x31194(201108)
+2025-11-26 22:49:36 - src.modules.wework_controller - INFO - 获取到聊天窗口昵称: ControlType: PaneControl    ClassName: TitleBarWindow    AutomationId:     Rect: (0,0,1920,28)[1920x28]    Name:     Handle: 0x2000CE(2097358)
+2025-11-26 22:49:36 - src.modules.wework_controller - INFO - 成功进入与 '毛小莉-118009533' 的聊天窗口
+2025-11-26 22:49:36 - src.modules.wework_controller - INFO - 准备发送消息: 毛总您好，铂、钯期货自2025年11月27日起（明日）上市，铂、钯期权自2025年11月28日起上市...
+2025-11-26 22:49:36 - src.modules.wework_controller - INFO - 使用剪贴板粘贴消息
+2025-11-26 22:49:37 - src.modules.wework_controller - INFO - 消息发送完成
+2025-11-26 22:49:37 - src.modules.wework_controller - INFO - 成功向客户 '毛小莉-118009533' 发送消息
+2025-11-26 22:49:37 - src.modules.task_engine - INFO - 任务成功: task_3 - 发送成功
+2025-11-26 22:49:37 - src.modules.excel_reader - INFO - 回写第 3 行状态: 成功 备注: 成功
+2025-11-26 22:49:37 - src.modules.task_engine - INFO - 开始执行任务: task_4
+2025-11-26 22:49:37 - src.modules.wework_controller - INFO - 开始向客户 '科技强国' 发送消息
+2025-11-26 22:49:38 - src.modules.wework_controller - INFO - 企业微信窗口已激活
+2025-11-26 22:49:38 - src.modules.wework_controller - INFO - 搜索客户: 科技强国
+2025-11-26 22:49:40 - src.modules.wework_controller - INFO - 客户搜索完成: 科技强国
+2025-11-26 22:49:40 - src.modules.wework_controller - INFO - 获取到聊天窗口昵称: ControlType: PaneControl    ClassName: WXworkWindow    AutomationId:     Rect: (1807,944,1935,984)[128x40]    Name:     Handle: 0x61194(397716)
+2025-11-26 22:49:40 - src.modules.wework_controller - INFO - 获取到聊天窗口昵称: ControlType: PaneControl    ClassName: TitleBarWindow    AutomationId:     Rect: (0,0,1920,28)[1920x28]    Name:     Handle: 0x2000CE(2097358)
+2025-11-26 22:49:40 - src.modules.wework_controller - INFO - 成功进入与 '科技强国' 的聊天窗口
+2025-11-26 22:49:40 - src.modules.wework_controller - INFO - 准备发送消息: 毛总您好，铂、钯期货自2025年11月27日起（明日）上市，铂、钯期权自2025年11月28日起上市...
+2025-11-26 22:49:41 - src.modules.wework_controller - INFO - 使用剪贴板粘贴消息
+2025-11-26 22:49:41 - src.modules.wework_controller - INFO - 消息发送完成
+2025-11-26 22:49:41 - src.modules.wework_controller - INFO - 成功向客户 '科技强国' 发送消息
+2025-11-26 22:49:41 - src.modules.task_engine - INFO - 任务成功: task_4 - 发送成功
+2025-11-26 22:49:41 - src.modules.excel_reader - INFO - 回写第 4 行状态: 成功 备注: 成功
+2025-11-26 22:49:41 - src.modules.task_engine - INFO - 开始执行任务: task_5
+2025-11-26 22:49:41 - src.modules.wework_controller - INFO - 开始向客户 '毛小莉-118009533' 发送消息
+2025-11-26 22:49:42 - src.modules.wework_controller - INFO - 企业微信窗口已激活
+2025-11-26 22:49:42 - src.modules.wework_controller - INFO - 搜索客户: 毛小莉-118009533
+2025-11-26 22:49:44 - src.modules.wework_controller - INFO - 客户搜索完成: 毛小莉-118009533
+2025-11-26 22:49:45 - src.modules.wework_controller - INFO - 获取到聊天窗口昵称: ControlType: PaneControl    ClassName: WXworkWindow    AutomationId:     Rect: (1807,944,1935,984)[128x40]    Name:     Handle: 0x81194(528788)
+2025-11-26 22:49:45 - src.modules.wework_controller - INFO - 获取到聊天窗口昵称: ControlType: PaneControl    ClassName: TitleBarWindow    AutomationId:     Rect: (0,0,1920,28)[1920x28]    Name:     Handle: 0x2000CE(2097358)
+2025-11-26 22:49:45 - src.modules.wework_controller - INFO - 成功进入与 '毛小莉-118009533' 的聊天窗口
+2025-11-26 22:49:45 - src.modules.wework_controller - INFO - 准备发送消息: 毛总您好，铂、钯期货自2025年11月27日起（明日）上市，铂、钯期权自2025年11月28日起上市...
+2025-11-26 22:49:45 - src.modules.wework_controller - INFO - 使用剪贴板粘贴消息
+2025-11-26 22:49:46 - src.modules.wework_controller - INFO - 消息发送完成
+2025-11-26 22:49:46 - src.modules.wework_controller - INFO - 成功向客户 '毛小莉-118009533' 发送消息
+2025-11-26 22:49:46 - src.modules.task_engine - INFO - 任务成功: task_5 - 发送成功
+2025-11-26 22:49:46 - src.modules.excel_reader - INFO - 回写第 5 行状态: 成功 备注: 成功
+2025-11-26 22:49:47 - src.modules.task_engine - INFO - 任务执行器正在停止...
+2025-11-26 22:49:47 - src.modules.task_engine - INFO - 监控线程结束
+2025-11-26 22:49:47 - src.modules.task_engine - INFO - 工作线程结束
+2025-11-26 22:49:47 - src.modules.task_engine - INFO - 任务执行器已停止
+2025-11-26 23:01:35 - root - INFO - 应用程序正常退出
+2025-11-26 23:01:42 - root - INFO - 日志系统初始化完成
+2025-11-26 23:01:42 - root - INFO - 企业微信自动化消息发送软件启动 (Tkinter版本)
+2025-11-26 23:01:43 - src.gui.main_window_tkinter - INFO - 主界面初始化完成
+2025-11-26 23:03:56 - src.modules.excel_reader - INFO - 成功读取Excel文件: examples/customers.xlsx
+2025-11-26 23:03:56 - src.modules.excel_reader - INFO - 数据行数: 5, 列数: 5
+2025-11-26 23:03:56 - src.modules.excel_reader - INFO - 列名: 客户昵称, 消息内容, 备注, 发送状态, 发送时间
+2025-11-26 23:03:56 - src.modules.excel_reader - INFO - 检测到的列: {'customer_name': 0, 'message_content': 1}
+2025-11-26 23:03:56 - src.modules.excel_reader - INFO - 获取到 5 条有效客户数据
+2025-11-26 23:04:06 - src.modules.task_engine - INFO - 添加任务: task_1 - 毛小莉-118009533
+2025-11-26 23:04:06 - src.modules.task_engine - INFO - 添加任务: task_2 - 科技强国
+2025-11-26 23:04:06 - src.modules.task_engine - INFO - 添加任务: task_3 - 毛小莉-118009533
+2025-11-26 23:04:06 - src.modules.task_engine - INFO - 添加任务: task_4 - 科技强国
+2025-11-26 23:04:06 - src.modules.task_engine - INFO - 添加任务: task_5 - 毛小莉-118009533
+2025-11-26 23:04:06 - src.modules.task_engine - INFO - 工作线程启动
+2025-11-26 23:04:06 - src.modules.task_engine - INFO - 开始执行任务: task_1
+2025-11-26 23:04:06 - src.modules.task_engine - INFO - 监控线程启动
+2025-11-26 23:04:06 - src.modules.task_engine - INFO - 任务执行器已启动
+2025-11-26 23:04:06 - src.modules.wework_controller - INFO - 开始向客户 '毛小莉-118009533' 发送消息
+2025-11-26 23:04:06 - src.modules.wework_controller - INFO - 正在连接企业微信客户端...
+2025-11-26 23:04:06 - src.modules.wework_controller - INFO - 通过uiautomation成功连接企业微信
+2025-11-26 23:04:07 - src.modules.wework_controller - INFO - 企业微信窗口已激活
+2025-11-26 23:04:07 - src.modules.wework_controller - INFO - 搜索客户: 毛小莉-118009533
+2025-11-26 23:04:09 - src.modules.wework_controller - INFO - 客户搜索完成: 毛小莉-118009533
+2025-11-26 23:04:10 - src.modules.wework_controller - INFO - 获取到聊天窗口昵称: ControlType: PaneControl    ClassName: WXworkWindow    AutomationId:     Rect: (1807,944,1935,984)[128x40]    Name:     Handle: 0x9121A(594458)
+2025-11-26 23:04:10 - src.modules.wework_controller - INFO - 获取到聊天窗口昵称: ControlType: PaneControl    ClassName: TitleBarWindow    AutomationId:     Rect: (0,0,1920,28)[1920x28]    Name:     Handle: 0x2000CE(2097358)
+2025-11-26 23:04:10 - src.modules.wework_controller - INFO - 获取到聊天窗口昵称: ControlType: PaneControl    ClassName: PerryShadowWnd    AutomationId:     Rect: (-20,-20,1689,961)[1709x981]    Name:     Handle: 0x30EC4(200388)
+2025-11-26 23:04:10 - src.modules.wework_controller - INFO - 成功进入与 '毛小莉-118009533' 的聊天窗口
+2025-11-26 23:04:10 - src.modules.wework_controller - INFO - 准备发送消息: 毛总您好，铂、钯期货自2025年11月27日起（明日）上市，铂、钯期权自2025年11月28日起上市...
+2025-11-26 23:04:10 - src.modules.wework_controller - INFO - 使用剪贴板粘贴消息
+2025-11-26 23:04:10 - src.modules.wework_controller - INFO - 消息发送完成
+2025-11-26 23:04:10 - src.modules.wework_controller - INFO - 成功向客户 '毛小莉-118009533' 发送消息
+2025-11-26 23:04:10 - src.modules.task_engine - INFO - 任务成功: task_1 - 发送成功
+2025-11-26 23:04:11 - src.modules.excel_reader - INFO - 回写第 1 行状态: 成功 备注: 成功
+2025-11-26 23:04:11 - src.modules.task_engine - INFO - 开始执行任务: task_2
+2025-11-26 23:04:11 - src.modules.wework_controller - INFO - 开始向客户 '科技强国' 发送消息
+2025-11-26 23:04:12 - src.modules.wework_controller - INFO - 企业微信窗口已激活
+2025-11-26 23:04:12 - src.modules.wework_controller - INFO - 搜索客户: 科技强国
+2025-11-26 23:04:13 - src.modules.wework_controller - INFO - 客户搜索完成: 科技强国
+2025-11-26 23:04:14 - src.modules.wework_controller - INFO - 获取到聊天窗口昵称: ControlType: PaneControl    ClassName: WXworkWindow    AutomationId:     Rect: (1807,944,1935,984)[128x40]    Name:     Handle: 0xB05B4(722356)
+2025-11-26 23:04:14 - src.modules.wework_controller - INFO - 获取到聊天窗口昵称: ControlType: PaneControl    ClassName: TitleBarWindow    AutomationId:     Rect: (0,0,1920,28)[1920x28]    Name:     Handle: 0x2000CE(2097358)
+2025-11-26 23:04:14 - src.modules.wework_controller - INFO - 获取到聊天窗口昵称: ControlType: PaneControl    ClassName: PerryShadowWnd    AutomationId:     Rect: (-20,-20,1689,961)[1709x981]    Name:     Handle: 0x30EC4(200388)
+2025-11-26 23:04:14 - src.modules.wework_controller - INFO - 成功进入与 '科技强国' 的聊天窗口
+2025-11-26 23:04:14 - src.modules.wework_controller - INFO - 准备发送消息: 毛总您好，铂、钯期货自2025年11月27日起（明日）上市，铂、钯期权自2025年11月28日起上市...
+2025-11-26 23:04:14 - src.modules.wework_controller - INFO - 使用剪贴板粘贴消息
+2025-11-26 23:04:15 - src.modules.wework_controller - INFO - 消息发送完成
+2025-11-26 23:04:15 - src.modules.wework_controller - INFO - 成功向客户 '科技强国' 发送消息
+2025-11-26 23:04:15 - src.modules.task_engine - INFO - 任务成功: task_2 - 发送成功
+2025-11-26 23:04:15 - src.modules.excel_reader - INFO - 回写第 2 行状态: 成功 备注: 成功
+2025-11-26 23:04:15 - src.modules.task_engine - INFO - 开始执行任务: task_3
+2025-11-26 23:04:15 - src.modules.wework_controller - INFO - 开始向客户 '毛小莉-118009533' 发送消息
+2025-11-26 23:04:16 - src.modules.wework_controller - INFO - 企业微信窗口已激活
+2025-11-26 23:04:16 - src.modules.wework_controller - INFO - 搜索客户: 毛小莉-118009533
+2025-11-26 23:04:18 - src.modules.wework_controller - INFO - 客户搜索完成: 毛小莉-118009533
+2025-11-26 23:04:18 - src.modules.wework_controller - INFO - 获取到聊天窗口昵称: ControlType: PaneControl    ClassName: WXworkWindow    AutomationId:     Rect: (1807,944,1935,984)[128x40]    Name:     Handle: 0x6121E(397854)
+2025-11-26 23:04:18 - src.modules.wework_controller - INFO - 获取到聊天窗口昵称: ControlType: PaneControl    ClassName: TitleBarWindow    AutomationId:     Rect: (0,0,1920,28)[1920x28]    Name:     Handle: 0x2000CE(2097358)
+2025-11-26 23:04:18 - src.modules.wework_controller - INFO - 获取到聊天窗口昵称: ControlType: PaneControl    ClassName: PerryShadowWnd    AutomationId:     Rect: (-20,-20,1689,961)[1709x981]    Name:     Handle: 0x30EC4(200388)
+2025-11-26 23:04:18 - src.modules.wework_controller - INFO - 成功进入与 '毛小莉-118009533' 的聊天窗口
+2025-11-26 23:04:18 - src.modules.wework_controller - INFO - 准备发送消息: 毛总您好，铂、钯期货自2025年11月27日起（明日）上市，铂、钯期权自2025年11月28日起上市...
+2025-11-26 23:04:19 - src.modules.wework_controller - INFO - 使用剪贴板粘贴消息
+2025-11-26 23:04:19 - src.modules.wework_controller - INFO - 消息发送完成
+2025-11-26 23:04:19 - src.modules.wework_controller - INFO - 成功向客户 '毛小莉-118009533' 发送消息
+2025-11-26 23:04:19 - src.modules.task_engine - INFO - 任务成功: task_3 - 发送成功
+2025-11-26 23:04:19 - src.modules.excel_reader - INFO - 回写第 3 行状态: 成功 备注: 成功
+2025-11-26 23:04:19 - src.modules.task_engine - INFO - 开始执行任务: task_4
+2025-11-26 23:04:19 - src.modules.wework_controller - INFO - 开始向客户 '科技强国' 发送消息
+2025-11-26 23:04:20 - src.modules.wework_controller - INFO - 企业微信窗口已激活
+2025-11-26 23:04:20 - src.modules.wework_controller - INFO - 搜索客户: 科技强国
+2025-11-26 23:04:22 - src.modules.wework_controller - INFO - 客户搜索完成: 科技强国
+2025-11-26 23:04:23 - src.modules.wework_controller - INFO - 获取到聊天窗口昵称: ControlType: PaneControl    ClassName: WXworkWindow    AutomationId:     Rect: (1807,944,1935,984)[128x40]    Name:     Handle: 0x8121E(528926)
+2025-11-26 23:04:23 - src.modules.wework_controller - INFO - 获取到聊天窗口昵称: ControlType: PaneControl    ClassName: TitleBarWindow    AutomationId:     Rect: (0,0,1920,28)[1920x28]    Name:     Handle: 0x2000CE(2097358)
+2025-11-26 23:04:23 - src.modules.wework_controller - INFO - 获取到聊天窗口昵称: ControlType: PaneControl    ClassName: PerryShadowWnd    AutomationId:     Rect: (-20,-20,1689,961)[1709x981]    Name:     Handle: 0x30EC4(200388)
+2025-11-26 23:04:23 - src.modules.wework_controller - INFO - 成功进入与 '科技强国' 的聊天窗口
+2025-11-26 23:04:23 - src.modules.wework_controller - INFO - 准备发送消息: 毛总您好，铂、钯期货自2025年11月27日起（明日）上市，铂、钯期权自2025年11月28日起上市...
+2025-11-26 23:04:23 - src.modules.wework_controller - INFO - 使用剪贴板粘贴消息
+2025-11-26 23:04:24 - src.modules.wework_controller - INFO - 消息发送完成
+2025-11-26 23:04:24 - src.modules.wework_controller - INFO - 成功向客户 '科技强国' 发送消息
+2025-11-26 23:04:24 - src.modules.task_engine - INFO - 任务成功: task_4 - 发送成功
+2025-11-26 23:04:24 - src.modules.excel_reader - INFO - 回写第 4 行状态: 成功 备注: 成功
+2025-11-26 23:04:24 - src.modules.task_engine - INFO - 开始执行任务: task_5
+2025-11-26 23:04:24 - src.modules.wework_controller - INFO - 开始向客户 '毛小莉-118009533' 发送消息
+2025-11-26 23:04:25 - src.modules.wework_controller - INFO - 企业微信窗口已激活
+2025-11-26 23:04:25 - src.modules.wework_controller - INFO - 搜索客户: 毛小莉-118009533
+2025-11-26 23:04:26 - src.modules.wework_controller - INFO - 客户搜索完成: 毛小莉-118009533
+2025-11-26 23:04:27 - src.modules.wework_controller - INFO - 获取到聊天窗口昵称: ControlType: PaneControl    ClassName: WXworkWindow    AutomationId:     Rect: (1807,944,1935,984)[128x40]    Name:     Handle: 0xA121E(659998)
+2025-11-26 23:04:27 - src.modules.wework_controller - INFO - 获取到聊天窗口昵称: ControlType: PaneControl    ClassName: TitleBarWindow    AutomationId:     Rect: (0,0,1920,28)[1920x28]    Name:     Handle: 0x2000CE(2097358)
+2025-11-26 23:04:27 - src.modules.wework_controller - INFO - 获取到聊天窗口昵称: ControlType: PaneControl    ClassName: PerryShadowWnd    AutomationId:     Rect: (-20,-20,1689,961)[1709x981]    Name:     Handle: 0x30EC4(200388)
+2025-11-26 23:04:27 - src.modules.wework_controller - INFO - 成功进入与 '毛小莉-118009533' 的聊天窗口
+2025-11-26 23:04:27 - src.modules.wework_controller - INFO - 准备发送消息: 毛总您好，铂、钯期货自2025年11月27日起（明日）上市，铂、钯期权自2025年11月28日起上市...
+2025-11-26 23:04:27 - src.modules.wework_controller - INFO - 使用剪贴板粘贴消息
+2025-11-26 23:04:28 - src.modules.wework_controller - INFO - 消息发送完成
+2025-11-26 23:04:28 - src.modules.wework_controller - INFO - 成功向客户 '毛小莉-118009533' 发送消息
+2025-11-26 23:04:28 - src.modules.task_engine - INFO - 任务成功: task_5 - 发送成功
+2025-11-26 23:04:28 - src.modules.excel_reader - INFO - 回写第 5 行状态: 成功 备注: 成功
+2025-11-26 23:04:29 - src.modules.task_engine - INFO - 任务执行器正在停止...
+2025-11-26 23:04:29 - src.modules.task_engine - INFO - 监控线程结束
+2025-11-26 23:04:29 - src.modules.task_engine - INFO - 工作线程结束
+2025-11-26 23:04:29 - src.modules.task_engine - INFO - 任务执行器已停止
+2025-11-26 23:04:41 - root - INFO - 应用程序正常退出

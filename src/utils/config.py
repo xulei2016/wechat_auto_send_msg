@@ -82,6 +82,19 @@ class Config:
             'continue_on_error': 'true'     # 出错时是否继续
         }
         
+        # 调试与标签API
+        self.config['Debug'] = {
+            'enabled': 'false'
+        }
+        self.config['TagAPI'] = {
+            'url': ''
+        }
+        self.config['SalutationConfig'] = {
+            'prefix': '',
+            'suffix': '',
+            'separator': '，'
+        }
+        
         # 保存配置
         self.save_config()
     
